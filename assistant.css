@@ -1,0 +1,169 @@
+/* =====================================
+   VAMAN AI - GRAMECO AI 3.0
+   Local Bilingual Assistant
+   ===================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "grameco_vaman_chat";
+  const MAX_HISTORY = 50;
+
+  const knowledge = [
+    {
+      keys: ["hello", "hi", "hey", "नमस्ते", "नमस्कार", "हेलो"],
+      en: "Hello! I am VAMAN AI, your rural intelligence assistant. How can I help you today?",
+      hi: "नमस्ते! मैं VAMAN AI हूँ। मैं पानी, खेती, मौसम और पर्यावरण से जुड़े सवालों में आपकी मदद कर सकता हूँ।"
+    },
+    {
+      keys: ["water conservation", "save water", "पानी बच", "जल संरक्षण"],
+      en: "Water conservation methods include fixing leaks, using drip irrigation, collecting rainwater and avoiding unnecessary water use.",
+      hi: "पानी बचाने के लिए रिसाव ठीक करें, ड्रिप सिंचाई अपनाएँ, वर्षा जल संग्रह करें और जरूरत के अनुसार पानी का उपयोग करें।"
+    },
+    {
+      keys: ["rainwater harvesting", "rain water", "वर्षा जल", "बारिश का पानी"],
+      en: "Rainwater harvesting collects and stores rainfall from rooftops or open surfaces. It can be used for suitable household needs or groundwater recharge after proper planning.",
+      hi: "वर्षा जल संचयन में छत या खुले क्षेत्र से बारिश का पानी इकट्ठा किया जाता है। उचित योजना के बाद इसे उपयोग या भूजल रिचार्ज के लिए इस्तेमाल किया जा सकता है।"
+    },
+    {
+      keys: ["irrigation", "सिंचाई", "ड्रिप", "sprinkler"],
+      en: "Drip irrigation delivers water near plant roots. Sprinkler irrigation distributes water like rainfall. The suitable method depends on crop, soil, water availability and local conditions.",
+      hi: "ड्रिप सिंचाई पौधों की जड़ों के पास पानी पहुँचाती है। स्प्रिंकलर सिंचाई बारिश की तरह पानी फैलाती है। सही तरीका फसल, मिट्टी और पानी की उपलब्धता पर निर्भर करता है।"
+    },
+    {
+      keys: ["soil health", "soil testing", "मिट्टी", "मृदा परीक्षण"],
+      en: "Soil testing helps understand pH, nutrients and organic matter. A local soil laboratory report is more reliable than guessing soil conditions.",
+      hi: "मिट्टी की जाँच से pH, पोषक तत्व और जैविक पदार्थ की जानकारी मिलती है। मिट्टी की सही स्थिति जानने के लिए स्थानीय प्रयोगशाला की रिपोर्ट उपयोगी होती है।"
+    },
+    {
+      keys: ["weather", "मौसम", "temperature", "तापमान", "rainfall", "वर्षा"],
+      en: "You can check the Weather Dashboard in GramEco AI for weather information from Open-Meteo. Forecasts are estimates and may change.",
+      hi: "GramEco AI के Weather Dashboard में Open-Meteo से मौसम की जानकारी देख सकते हैं। मौसम का पूर्वानुमान अनुमान होता है और बदल सकता है।"
+    },
+    {
+      keys: ["crop", "farming", "agriculture", "फसल", "खेती", "किसान"],
+      en: "Crop selection depends on season, soil, water availability, local climate and market conditions. Check local agricultural guidance before making a farming decision.",
+      hi: "फसल का चुनाव मौसम, मिट्टी, पानी, स्थानीय जलवायु और बाजार पर निर्भर करता है। खेती का निर्णय लेने से पहले स्थानीय कृषि विशेषज्ञ की सलाह लें।"
+    },
+    {
+      keys: ["pest", "insect", "कीट", "कीड़े", "फसल रोग"],
+      en: "Observe affected plants, note the symptoms and identify the pest before choosing a control method. Local agricultural experts can help confirm the problem.",
+      hi: "प्रभावित पौधों को ध्यान से देखें, लक्षण दर्ज करें और नियंत्रण का तरीका चुनने से पहले कीट की पहचान करें। स्थानीय कृषि विशेषज्ञ समस्या की पुष्टि करने में मदद कर सकते हैं।"
+    },
+    {
+      keys: ["environment", "पर्यावरण", "pollution", "प्रदूषण"],
+      en: "Protecting the environment includes conserving water, reducing waste, planting suitable native trees and protecting local biodiversity.",
+      hi: "पर्यावरण की रक्षा के लिए पानी बचाएँ, कचरा कम करें, स्थानीय परिस्थितियों के अनुकूल पेड़ लगाएँ और जैव विविधता की रक्षा करें।"
+    },
+    {
+      keys: ["gram eco", "grameco", "project", "प्रोजेक्ट"],
+      en: "GramEco AI 3.0 is a rural-focused environmental intelligence platform connecting water, weather, agriculture and geospatial exploration. It is being developed with Jobat as its demonstration region.",
+      hi: "GramEco AI 3.0 ग्रामीण क्षेत्रों के लिए बनाया जा रहा पर्यावरणीय इंटेलिजेंस प्लेटफॉर्म है। इसमें पानी, मौसम, कृषि और भौगोलिक जानकारी को एक साथ जोड़ा गया है। Jobat इसका demonstration region है।"
+    },
+    {
+      keys: ["help", "what can you do", "मदद", "क्या कर सकते"],
+      en: "I can answer basic questions about water conservation, rainwater harvesting, agriculture, irrigation, soil, weather and the GramEco AI project.",
+      hi: "मैं जल संरक्षण, वर्षा जल संचयन, खेती, सिंचाई, मिट्टी, मौसम और GramEco AI प्रोजेक्ट से जुड़े सामान्य सवालों में मदद कर सकता हूँ।"
+    },
+    {
+      keys: ["thank", "thanks", "धन्यवाद", "शुक्रिया"],
+      en: "You're welcome! Keep learning and building a greener future.",
+      hi: "आपका स्वागत है! सीखते रहिए और बेहतर पर्यावरण बनाने में योगदान दीजिए।"
+    }
+  ];
+
+  function getLanguage() {
+    return localStorage.getItem("grameco_language") || "en";
+  }
+
+  function getHistory() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveHistory(history) {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(history.slice(-MAX_HISTORY))
+      );
+    } catch (error) {
+      console.warn("VAMAN AI: Could not save chat history.");
+    }
+  }
+
+  function normalize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[?!.,।]/g, "");
+  }
+
+  function findAnswer(question) {
+    const q = normalize(question);
+    const lang = getLanguage();
+
+    if (!q) {
+      return lang === "hi"
+        ? "कृपया अपना सवाल लिखें।"
+        : "Please type your question.";
+    }
+
+    for (const item of knowledge) {
+      const matched = item.keys.some(key =>
+        q.includes(normalize(key))
+      );
+
+      if (matched) {
+        return lang === "hi" ? item.hi : item.en;
+      }
+    }
+
+    return lang === "hi"
+      ? "मुझे इस सवाल का सटीक जवाब अभी उपलब्ध नहीं है। आप पानी, खेती, मौसम, मिट्टी या पर्यावरण से जुड़ा सवाल पूछ सकते हैं।"
+      : "I don't have a reliable answer to that question yet. You can ask me about water, farming, weather, soil or the environment.";
+  }
+
+  function ask(question) {
+    const answer = findAnswer(question);
+    const history = getHistory();
+
+    history.push({
+      question: String(question),
+      answer: answer,
+      time: new Date().toISOString()
+    });
+
+    saveHistory(history);
+
+    return {
+      answer: answer,
+      type: "rule-based",
+      online: false
+    };
+  }
+
+  function clearHistory() {
+    localStorage.removeItem(STORAGE_KEY);
+    return true;
+  }
+
+  function getWelcomeMessage() {
+    return getLanguage() === "hi"
+      ? "नमस्ते! मैं VAMAN AI हूँ। आज मैं आपकी किस विषय में मदद करूँ?"
+      : "Hello! I am VAMAN AI. What would you like to explore today?";
+  }
+
+  window.GramEcoAssistant = {
+    ask,
+    findAnswer,
+    getHistory,
+    clearHistory,
+    getWelcomeMessage
+  };
+
+})();
