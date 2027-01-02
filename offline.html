@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b24">
+<title>GramEco AI | Offline</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f2f8f5;
+  background:
+    radial-gradient(circle at 20% 10%, #164c42, transparent 35%),
+    radial-gradient(circle at 90% 90%, #123c59, transparent 35%),
+    #071b24;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  padding: 35px 25px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 25px;
+  background: rgba(16,43,53,.92);
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#168d6b,#277fba);
+}
+
+.status-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.eyebrow {
+  color: #63dc91;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(26px,6vw,37px);
+  margin-bottom: 13px;
+}
+
+.description {
+  color: #a9c0c2;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-block;
+  margin: 22px 0;
+  padding: 9px 15px;
+  border-radius: 25px;
+  background: rgba(255,180,80,.12);
+  color: #ffcf91;
+  font-size: 13px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.retry {
+  background: #63dc91;
+  color: #062719;
+}
+
+.home {
+  background: #214552;
+  color: white;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+button:hover {
+  opacity: .85;
+  transform: translateY(-2px);
+}
+
+.tip {
+  margin-top: 28px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(80,185,232,.08);
+  color: #a9c0c2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #79979a;
+}
+
+@media(max-width:400px) {
+  .container {
+    padding: 28px 18px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="logo">🌍</div>
+
+  <div class="status-icon">📡</div>
+
+  <div class="eyebrow">GRAMECO AI 3.0</div>
+
+  <h1 id="title">You are offline</h1>
+
+  <p class="description" id="description">
+    Your internet connection is currently unavailable.
+    Please reconnect to access live weather, maps and
+    updated agricultural information.
+  </p>
+
+  <div class="status" id="connectionStatus">
+    ● No internet connection
+  </div>
+
+  <div class="buttons">
+    <button class="retry" id="retryButton">
+      ↻ Try Again
+    </button>
+
+    <button class="home" id="homeButton">
+      ⌂ Go Home
+    </button>
+  </div>
+
+  <div class="tip" id="tip">
+    <strong>Tip:</strong>
+    Check your Wi-Fi or mobile data connection.
+    Previously cached pages may still be available.
+  </div>
+
+  <div class="footer">
+    © 2027 GramEco AI · Smart Rural Intelligence
+  </div>
+
+</main>
+
+<script>
+const translations = {
+  en: {
+    title: "You are offline",
+    description:
+      "Your internet connection is currently unavailable. Please reconnect to access live weather, maps and updated agricultural information.",
+    status: "● No internet connection",
+    connected: "● Internet connection detected",
+    retry: "↻ Try Again",
+    home: "⌂ Go Home",
+    tip:
+      "Tip: Check your Wi-Fi or mobile data connection. Previously cached pages may still be available."
+  },
+
+  hi: {
+    title: "आप अभी ऑफलाइन हैं",
+    description:
+      "आपका इंटरनेट कनेक्शन उपलब्ध नहीं है। लाइव मौसम, मानचित्र और नई कृषि जानकारी देखने के लिए इंटरनेट दोबारा चालू करें।",
+    status: "● इंटरनेट कनेक्शन उपलब्ध नहीं है",
+    connected: "● इंटरनेट कनेक्शन मिल गया",
+    retry: "↻ दोबारा कोशिश करें",
+    home: "⌂ होम पर जाएँ",
+    tip:
+      "सुझाव: अपना Wi-Fi या मोबाइल डेटा जाँचें। पहले से कैश किए गए कुछ पेज अभी भी उपलब्ध हो सकते हैं।"
+  }
+};
+
+const savedLanguage = localStorage.getItem("grameco_language");
+const language = savedLanguage === "hi" ? "hi" : "en";
+
+function updateLanguage() {
+  const text = translations[language];
+
+  document.documentElement.lang = language;
+
+  document.getElementById("title").textContent = text.title;
+  document.getElementById("description").textContent = text.description;
+  document.getElementById("connectionStatus").textContent = text.status;
+  document.getElementById("retryButton").textContent = text.retry;
+  document.getElementById("homeButton").textContent = text.home;
+  document.getElementById("tip").textContent = text.tip;
+}
+
+function checkConnection() {
+  const status = document.getElementById("connectionStatus");
+
+  if (navigator.onLine) {
+    status.textContent = translations[language].connected;
+    status.style.color = "#63dc91";
+  } else {
+    status.textContent = translations[language].status;
+    status.style.color = "#ffcf91";
+  }
+}
+
+document.getElementById("retryButton").addEventListener("click", () => {
+  if (navigator.onLine) {
+    window.location.href = "./index.html";
+  } else {
+    checkConnection();
+  }
+});
+
+document.getElementById("homeButton").addEventListener("click", () => {
+  window.location.href = "./index.html";
+});
+
+window.addEventListener("online", checkConnection);
+window.addEventListener("offline", checkConnection);
+
+updateLanguage();
+checkConnection();
+</script>
+
+</body>
+</html>
