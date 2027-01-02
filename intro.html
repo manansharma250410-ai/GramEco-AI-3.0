@@ -3,687 +3,908 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#02040c">
 <title>GramEco AI — A New Vision</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-html,body{
- width:100%;
- min-height:100%;
- background:#02040c;
- color:#fff;
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{min-height:100vh}
-
-#space{
- position:fixed;
- inset:0;
- z-index:0;
- background:
- radial-gradient(ellipse at 50% 45%,#10294b 0%,#071326 38%,#02040c 78%);
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: #02040c;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-#earthCanvas{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- display:block;
+#space {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #10294b 0%,
+      #071326 42%,
+      #02040c 80%
+    );
 }
 
-.vignette{
- position:fixed;
- inset:0;
- z-index:1;
- pointer-events:none;
- background:
- radial-gradient(ellipse at center,transparent 35%,#02040c99 100%),
- linear-gradient(0deg,#02040c 0%,transparent 28%,transparent 75%,#02040c88);
+#earthCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.topbar{
- position:absolute;
- z-index:5;
- top:0;
- left:0;
- width:100%;
- padding:24px 28px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      #02040c88 100%
+    ),
+    linear-gradient(
+      0deg,
+      #02040c 0%,
+      transparent 25%,
+      transparent 78%,
+      #02040c88 100%
+    );
 }
 
-.brand{
- font-size:17px;
- font-weight:bold;
- letter-spacing:2px;
+.topbar {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding:
+    max(15px, env(safe-area-inset-top))
+    20px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.brand span{color:#58dfff}
-
-.status{
- font-size:10px;
- letter-spacing:3px;
- color:#8ca9c4;
+.brand {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-.hero{
- position:relative;
- z-index:3;
- min-height:100svh;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:flex-end;
- text-align:center;
- padding:0 20px 115px;
- pointer-events:none;
+.brand span {
+  color: #58dfff;
 }
 
-.hero-content{
- animation:reveal 2s 1s both;
+.status {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8ca9c4;
+  text-align: right;
 }
 
-.eyebrow{
- font-size:11px;
- letter-spacing:5px;
- color:#65dfff;
- margin-bottom:20px;
+/* MAIN INTRO */
+
+.hero {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding:
+    0 14px
+    max(15px, env(safe-area-inset-bottom));
+
+  text-align: center;
+  pointer-events: none;
 }
 
-h1{
- font-size:clamp(42px,9vw,82px);
- font-weight:700;
- letter-spacing:2px;
- text-shadow:0 0 35px #299aff55;
+.hero-content {
+  width: min(100%, 540px);
+  padding: 15px 14px 10px;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(2, 8, 20, 0.78) 18%,
+    rgba(2, 8, 20, 0.94) 100%
+  );
+
+  border-radius: 18px;
+
+  pointer-events: auto;
+
+  animation: reveal 1.3s 0.5s both;
 }
 
-h1 span{color:#55dfff}
-
-.tagline{
- color:#d0dfed;
- font-size:clamp(13px,2.5vw,18px);
- line-height:1.9;
- letter-spacing:1px;
- margin-top:17px;
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #65dfff;
+  margin-bottom: 7px;
 }
 
-.line{
- height:1px;
- width:75px;
- background:linear-gradient(90deg,transparent,#56ddff,transparent);
- margin:25px auto;
+h1 {
+  font-size: clamp(32px, 8vw, 57px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.05;
+  text-shadow: 0 0 35px #299aff55;
 }
 
-.mission{
- font-size:10px;
- letter-spacing:4px;
- color:#92a9bd;
+h1 span {
+  color: #55dfff;
 }
 
-@keyframes reveal{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
+.tagline {
+  color: #d0dfed;
+  font-size: clamp(10px, 2.8vw, 14px);
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
 }
 
-.entry{
- position:relative;
- z-index:4;
- min-height:310px;
- padding:60px 20px 35px;
- text-align:center;
- background:linear-gradient(180deg,transparent,#061326 25%,#061326);
- animation:reveal 1.8s 3s both;
+.line {
+  height: 1px;
+  width: 55px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #56ddff,
+    transparent
+  );
+  margin: 10px auto;
 }
 
-.entry-title{
- font-size:11px;
- letter-spacing:5px;
- color:#80a6c5;
- margin-bottom:27px;
+.mission {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #92a9bd;
 }
 
-.options{
- display:flex;
- justify-content:center;
- gap:16px;
- flex-wrap:wrap;
+/* LANGUAGE ENTRY */
+
+.entry-title {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #80a6c5;
+  margin: 13px 0 10px;
 }
 
-.option{
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:10px;
- width:min(100%,265px);
- padding:23px 20px;
- text-decoration:none;
- color:#fff;
- background:linear-gradient(145deg,#15344f,#08192c);
- border:1px solid #315d7d;
- border-radius:14px;
- transition:.3s;
+.options {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
 }
 
-.option:hover{
- transform:translateY(-5px);
- border-color:#56dfff;
- box-shadow:0 10px 40px #008cff33;
+.option {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+  padding: 12px 8px;
+
+  text-decoration: none;
+  color: #fff;
+
+  background: linear-gradient(
+    145deg,
+    #15344f,
+    #08192c
+  );
+
+  border: 1px solid #315d7d;
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.option.primary{
- background:linear-gradient(140deg,#104b70,#09243c);
- border-color:#45c7ee;
+.option:hover,
+.option:focus-visible {
+  transform: translateY(-3px);
+  border-color: #56dfff;
+  box-shadow: 0 8px 25px #008cff33;
+  outline: none;
 }
 
-.option strong{
- font-size:19px;
+.option.primary {
+  background: linear-gradient(
+    140deg,
+    #104b70,
+    #09243c
+  );
+  border-color: #45c7ee;
 }
 
-.option small{
- font-size:12px;
- color:#a5bfd2;
+.option strong {
+  font-size: clamp(11px, 3vw, 15px);
 }
 
-.editor{
- margin-top:35px;
- font-size:10px;
- letter-spacing:4px;
- color:#728da6;
+.option small {
+  font-size: 9px;
+  color: #a5bfd2;
 }
 
-.footer{
- position:relative;
- z-index:4;
- background:#061326;
- padding:0 15px 25px;
- text-align:center;
- color:#617d95;
- font-size:10px;
- letter-spacing:2px;
+.editor {
+  margin-top: 11px;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  color: #728da6;
 }
 
-@media(max-width:600px){
- .topbar{padding:20px}
- .status{font-size:8px}
- .hero{padding-bottom:115px}
- .entry{padding-top:45px}
+/* ANIMATION */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important}
+/* SHORT MOBILE SCREENS */
+
+@media (max-height: 650px) {
+  .hero-content {
+    padding: 8px 10px 7px;
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 7vw, 42px);
+  }
+
+  .tagline {
+    margin-top: 4px;
+    line-height: 1.35;
+    font-size: 10px;
+  }
+
+  .line {
+    margin: 6px auto;
+  }
+
+  .mission {
+    font-size: 7px;
+  }
+
+  .entry-title {
+    margin: 7px 0;
+  }
+
+  .option {
+    padding: 9px 5px;
+  }
+
+  .editor {
+    margin-top: 7px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+  .topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .status {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .hero-content {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .option {
+    padding: 10px 4px;
+  }
+
+  .option small {
+    font-size: 8px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- SPACE BACKGROUND -->
+
 <div id="space">
- <canvas id="earthCanvas"></canvas>
+  <canvas id="earthCanvas"></canvas>
 </div>
 
 <div class="vignette"></div>
 
+<!-- HEADER -->
+
 <header class="topbar">
- <div class="brand">GramEco <span>AI</span></div>
- <div class="status">EARTH INTELLIGENCE SYSTEM</div>
+
+  <div class="brand">
+    GramEco <span>AI</span>
+  </div>
+
+  <div class="status">
+    EARTH INTELLIGENCE SYSTEM
+  </div>
+
 </header>
 
-<section class="hero">
+<!-- MAIN INTRO AND LANGUAGE ENTRY -->
 
- <div class="hero-content">
+<main class="hero">
 
-  <p class="eyebrow">OUR PLANET • OUR FUTURE</p>
+  <div class="hero-content">
 
-  <h1>GramEco <span>AI</span></h1>
+    <p class="eyebrow">
+      OUR PLANET • OUR FUTURE
+    </p>
 
-  <p class="tagline">
-   Intelligence for Water.<br>
-   Innovation for Agriculture.<br>
-   Technology for a Sustainable Future.
-  </p>
+    <h1>
+      GramEco <span>AI</span>
+    </h1>
 
-  <div class="line"></div>
+    <p class="tagline">
+      Intelligence for Water.<br>
+      Innovation for Agriculture.<br>
+      Technology for a Sustainable Future.
+    </p>
 
-  <p class="mission">
-   A NEW VISION FOR RURAL DEVELOPMENT
-  </p>
+    <div class="line"></div>
 
- </div>
+    <p class="mission">
+      A NEW VISION FOR RURAL DEVELOPMENT
+    </p>
 
-</section>
+    <p class="entry-title">
+      CHOOSE YOUR EXPERIENCE
+    </p>
 
-<section class="entry">
+    <div class="options">
 
- <p class="entry-title">CHOOSE YOUR EXPERIENCE</p>
+      <a
+        class="option primary"
+        href="./app.html?lang=en"
+        onclick="selectLanguage('en')"
+        aria-label="Enter GramEco AI in English"
+      >
 
- <div class="options">
+        <strong>GramEco AI English</strong>
 
-  <a class="option primary"
-     href="./app.html?lang=en"
-     onclick="selectLanguage('en')">
+        <small>
+          Continue in English →
+        </small>
 
-   <strong>GramEco AI English</strong>
-   <small>Continue in English →</small>
+      </a>
 
-  </a>
+      <a
+        class="option"
+        href="./app.html?lang=hi"
+        onclick="selectLanguage('hi')"
+        aria-label="Enter GramEco AI in Hindi"
+      >
 
-  <a class="option"
-     href="./app.html?lang=hi"
-     onclick="selectLanguage('hi')">
+        <strong>GramEco AI हिंदी</strong>
 
-   <strong>GramEco AI हिंदी</strong>
-   <small>हिंदी में आगे बढ़ें →</small>
+        <small>
+          हिंदी में आगे बढ़ें →
+        </small>
 
-  </a>
+      </a>
 
- </div>
+    </div>
 
- <p class="editor">GRAMECO AI EDITOR</p>
+    <p class="editor">
+      GRAMECO AI EDITOR
+    </p>
 
-</section>
+  </div>
 
-<footer class="footer">
- BUILT FOR A SUSTAINABLE FUTURE · JOBAT, INDIA
-</footer>
+</main>
+
+<!-- LANGUAGE STORAGE -->
 
 <script>
-function selectLanguage(language){
- try{
-  localStorage.setItem("grameco_language",language);
- }catch(e){
-  console.warn("Could not save language preference.");
- }
+function selectLanguage(language) {
+
+  if (language !== "en" && language !== "hi") {
+    return;
+  }
+
+  try {
+    localStorage.setItem(
+      "grameco_language",
+      language
+    );
+  } catch (error) {
+    console.warn(
+      "Could not save language preference."
+    );
+  }
 }
 </script>
+
+<!-- THREE.JS EARTH -->
 
 <script type="module">
 
 import * as THREE from
 "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-const canvas=document.getElementById("earthCanvas");
+const canvas = document.getElementById("earthCanvas");
 
-const scene=new THREE.Scene();
+const scene = new THREE.Scene();
 
-const camera=new THREE.PerspectiveCamera(
- 40,
- window.innerWidth/window.innerHeight,
- 0.1,
- 100
+const camera = new THREE.PerspectiveCamera(
+  40,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
 );
 
-camera.position.z=7.2;
+camera.position.z = 7.2;
 
-const renderer=new THREE.WebGLRenderer({
- canvas,
- alpha:true,
- antialias:true,
- powerPreference:"high-performance"
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true,
+  powerPreference: "high-performance"
 });
 
 renderer.setPixelRatio(
- Math.min(window.devicePixelRatio,2)
+  Math.min(window.devicePixelRatio, 2)
 );
 
-renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
 
-renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.2;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
 
-// Earth group
+/* EARTH GROUP */
 
-const earthGroup=new THREE.Group();
+const earthGroup = new THREE.Group();
 scene.add(earthGroup);
 
-// Texture loader
+/* TEXTURES */
 
-const loader=new THREE.TextureLoader();
+const loader = new THREE.TextureLoader();
+
 loader.setCrossOrigin("anonymous");
 
-const earthTextureURL=
+const earthTextureURL =
 "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg";
 
-const cloudTextureURL=
+const cloudTextureURL =
 "https://threejs.org/examples/textures/planets/earth_clouds_1024.png";
 
-let earthReady=false;
-
-const earthMaterial=new THREE.MeshPhongMaterial({
- color:0xffffff,
- shininess:18,
- specular:new THREE.Color("#345c8a")
+const earthMaterial = new THREE.MeshPhongMaterial({
+  color: 0xffffff,
+  shininess: 18,
+  specular: new THREE.Color("#345c8a")
 });
 
-const earthGeometry=new THREE.SphereGeometry(2,96,96);
-
-const earth=new THREE.Mesh(
- earthGeometry,
- earthMaterial
+const earth = new THREE.Mesh(
+  new THREE.SphereGeometry(2, 96, 96),
+  earthMaterial
 );
 
 earthGroup.add(earth);
 
 loader.load(
- earthTextureURL,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  earthMaterial.map=texture;
-  earthMaterial.needsUpdate=true;
-  earthReady=true;
- },
- undefined,
- error=>{
-  console.warn("Earth texture could not load",error);
- }
+  earthTextureURL,
+  texture => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    earthMaterial.map = texture;
+    earthMaterial.needsUpdate = true;
+  },
+  undefined,
+  error => {
+    console.warn("Earth texture could not load", error);
+  }
 );
 
-// Clouds
+/* CLOUDS */
 
-const cloudMaterial=new THREE.MeshPhongMaterial({
- color:0xffffff,
- transparent:true,
- opacity:0.34,
- depthWrite:false
+const cloudMaterial = new THREE.MeshPhongMaterial({
+  color: 0xffffff,
+  transparent: true,
+  opacity: 0.34,
+  depthWrite: false
 });
 
-const clouds=new THREE.Mesh(
- new THREE.SphereGeometry(2.018,96,96),
- cloudMaterial
+const clouds = new THREE.Mesh(
+  new THREE.SphereGeometry(2.018, 96, 96),
+  cloudMaterial
 );
 
 earthGroup.add(clouds);
 
 loader.load(
- cloudTextureURL,
- texture=>{
-  cloudMaterial.alphaMap=texture;
-  cloudMaterial.needsUpdate=true;
- },
- undefined,
- error=>{
-  console.warn("Cloud texture could not load",error);
- }
+  cloudTextureURL,
+  texture => {
+    cloudMaterial.alphaMap = texture;
+    cloudMaterial.needsUpdate = true;
+  },
+  undefined,
+  error => {
+    console.warn("Cloud texture could not load", error);
+  }
 );
 
-// Atmosphere
+/* ATMOSPHERE */
 
-const atmosphereMaterial=new THREE.ShaderMaterial({
+const atmosphereMaterial = new THREE.ShaderMaterial({
 
- uniforms:{
-  glowColor:{value:new THREE.Color("#278cff")}
- },
+  uniforms: {
+    glowColor: {
+      value: new THREE.Color("#278cff")
+    }
+  },
 
- vertexShader:`
- varying vec3 vNormal;
+  vertexShader: `
+    varying vec3 vNormal;
 
- void main(){
-  vNormal=normalize(normalMatrix*normal);
-  gl_Position=projectionMatrix*
-  modelViewMatrix*vec4(position,1.0);
- }
- `,
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
 
- fragmentShader:`
- varying vec3 vNormal;
- uniform vec3 glowColor;
+      gl_Position = projectionMatrix *
+      modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
 
- void main(){
-  float intensity=pow(
-   0.68-dot(vNormal,vec3(0.0,0.0,1.0)),
-   3.0
-  );
+  fragmentShader: `
+    varying vec3 vNormal;
+    uniform vec3 glowColor;
 
-  gl_FragColor=vec4(glowColor,intensity*0.85);
- }
- `,
+    void main() {
+      float intensity = pow(
+        0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)),
+        3.0
+      );
 
- blending:THREE.AdditiveBlending,
- side:THREE.BackSide,
- transparent:true,
- depthWrite:false
+      gl_FragColor = vec4(
+        glowColor,
+        intensity * 0.85
+      );
+    }
+  `,
+
+  blending: THREE.AdditiveBlending,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false
 
 });
 
-const atmosphere=new THREE.Mesh(
- new THREE.SphereGeometry(2.13,96,96),
- atmosphereMaterial
+const atmosphere = new THREE.Mesh(
+  new THREE.SphereGeometry(2.13, 96, 96),
+  atmosphereMaterial
 );
 
 earthGroup.add(atmosphere);
 
-// Lights
+/* LIGHTS */
 
-const sunlight=new THREE.DirectionalLight(
- 0xffffff,
- 3.0
+const sunlight = new THREE.DirectionalLight(
+  0xffffff,
+  3.0
 );
 
-sunlight.position.set(-5,3,5);
+sunlight.position.set(-5, 3, 5);
+
 scene.add(sunlight);
 
-const ambient=new THREE.AmbientLight(
- 0x557ca8,
- 1.15
+const ambient = new THREE.AmbientLight(
+  0x557ca8,
+  1.15
 );
 
 scene.add(ambient);
 
-// Sun glow
-
-const sunLight=new THREE.PointLight(
- 0x4caeff,
- 65,
- 20
+const sunLight = new THREE.PointLight(
+  0x4caeff,
+  65,
+  20
 );
 
-sunLight.position.set(-7,3,-3);
+sunLight.position.set(-7, 3, -3);
+
 scene.add(sunLight);
 
-// Star field
+/* STAR FIELD */
 
-const starPositions=[];
+const starPositions = [];
 
-for(let i=0;i<2200;i++){
+for (let i = 0; i < 2200; i++) {
 
- const radius=12+Math.random()*30;
+  const radius = 12 + Math.random() * 30;
 
- const theta=Math.random()*Math.PI*2;
- const phi=Math.acos(2*Math.random()-1);
+  const theta = Math.random() * Math.PI * 2;
 
- starPositions.push(
-  radius*Math.sin(phi)*Math.cos(theta),
-  radius*Math.sin(phi)*Math.sin(theta),
-  radius*Math.cos(phi)
- );
+  const phi = Math.acos(
+    2 * Math.random() - 1
+  );
+
+  starPositions.push(
+    radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.sin(phi) * Math.sin(theta),
+    radius * Math.cos(phi)
+  );
 }
 
-const starGeometry=new THREE.BufferGeometry();
+const starGeometry = new THREE.BufferGeometry();
 
 starGeometry.setAttribute(
- "position",
- new THREE.Float32BufferAttribute(starPositions,3)
+  "position",
+  new THREE.Float32BufferAttribute(starPositions, 3)
 );
 
-const starMaterial=new THREE.PointsMaterial({
- color:0xffffff,
- size:0.035,
- transparent:true,
- opacity:0.75,
- sizeAttenuation:true
+const starMaterial = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 0.035,
+  transparent: true,
+  opacity: 0.75,
+  sizeAttenuation: true
 });
 
-const stars=new THREE.Points(
- starGeometry,
- starMaterial
+const stars = new THREE.Points(
+  starGeometry,
+  starMaterial
 );
 
 scene.add(stars);
 
-// Orbital rings
+/* ORBITAL RINGS */
 
-function makeOrbit(radius,rotation,color){
+function makeOrbit(radius, rotation, color) {
 
- const points=[];
+  const points = [];
 
- for(let i=0;i<=200;i++){
+  for (let i = 0; i <= 200; i++) {
 
-  const angle=(i/200)*Math.PI*2;
+    const angle = (i / 200) * Math.PI * 2;
 
-  points.push(
-   new THREE.Vector3(
-    Math.cos(angle)*radius,
-    Math.sin(angle)*radius*0.34,
-    0
-   )
+    points.push(
+      new THREE.Vector3(
+        Math.cos(angle) * radius,
+        Math.sin(angle) * radius * 0.34,
+        0
+      )
+    );
+  }
+
+  const geometry = new THREE.BufferGeometry()
+    .setFromPoints(points);
+
+  const material = new THREE.LineBasicMaterial({
+    color,
+    transparent: true,
+    opacity: 0.42
+  });
+
+  const ring = new THREE.LineLoop(
+    geometry,
+    material
   );
- }
 
- const geometry=new THREE.BufferGeometry()
- .setFromPoints(points);
+  ring.rotation.z = rotation;
+  ring.rotation.x = 0.25;
 
- const material=new THREE.LineBasicMaterial({
-  color,
-  transparent:true,
-  opacity:0.42
- });
+  earthGroup.add(ring);
 
- const ring=new THREE.LineLoop(
-  geometry,
-  material
- );
-
- ring.rotation.z=rotation;
- ring.rotation.x=0.25;
-
- earthGroup.add(ring);
-
- return ring;
+  return ring;
 }
 
-const orbit1=makeOrbit(2.7,0.45,0x42cfff);
-const orbit2=makeOrbit(3.0,-0.8,0x42e7b2);
+const orbit1 = makeOrbit(
+  2.7,
+  0.45,
+  0x42cfff
+);
 
-// Floating particles
+const orbit2 = makeOrbit(
+  3.0,
+  -0.8,
+  0x42e7b2
+);
 
-const particleGeometry=new THREE.BufferGeometry();
+/* FLOATING PARTICLES */
 
-const particlePositions=[];
+const particleGeometry = new THREE.BufferGeometry();
 
-for(let i=0;i<150;i++){
+const particlePositions = [];
 
- particlePositions.push(
-  (Math.random()-.5)*12,
-  (Math.random()-.5)*9,
-  (Math.random()-.5)*5
- );
+for (let i = 0; i < 150; i++) {
+
+  particlePositions.push(
+    (Math.random() - 0.5) * 12,
+    (Math.random() - 0.5) * 9,
+    (Math.random() - 0.5) * 5
+  );
 }
 
 particleGeometry.setAttribute(
- "position",
- new THREE.Float32BufferAttribute(
-  particlePositions,3
- )
+  "position",
+  new THREE.Float32BufferAttribute(
+    particlePositions,
+    3
+  )
 );
 
-const particleMaterial=new THREE.PointsMaterial({
- color:0x55dfff,
- size:0.025,
- transparent:true,
- opacity:0.5
+const particleMaterial = new THREE.PointsMaterial({
+  color: 0x55dfff,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.5
 });
 
-const particles=new THREE.Points(
- particleGeometry,
- particleMaterial
+const particles = new THREE.Points(
+  particleGeometry,
+  particleMaterial
 );
 
 scene.add(particles);
 
-// Cinematic animation
+/* CINEMATIC ANIMATION */
 
-const clock=new THREE.Clock();
+const clock = new THREE.Clock();
 
-const smoothMouse={x:0,y:0};
+const smoothMouse = {
+  x: 0,
+  y: 0
+};
 
-let targetMouse={x:0,y:0};
+let targetMouse = {
+  x: 0,
+  y: 0
+};
 
-window.addEventListener("pointermove",event=>{
+window.addEventListener("pointermove", event => {
 
- targetMouse.x=
- (event.clientX/window.innerWidth-.5)*0.12;
+  targetMouse.x =
+    (event.clientX / window.innerWidth - 0.5) * 0.12;
 
- targetMouse.y=
- (event.clientY/window.innerHeight-.5)*0.08;
+  targetMouse.y =
+    (event.clientY / window.innerHeight - 0.5) * 0.08;
 
 });
 
-function animate(){
+function animate() {
 
- requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
- const time=clock.getElapsedTime();
+  const time = clock.getElapsedTime();
 
- // Planet rotation
- earth.rotation.y=time*0.075;
- clouds.rotation.y=time*0.09;
- atmosphere.rotation.y=time*0.075;
+  earth.rotation.y = time * 0.075;
 
- // Slow orbit movement
- orbit1.rotation.z+=0.0008;
- orbit2.rotation.z-=0.0006;
+  clouds.rotation.y = time * 0.09;
 
- // Star motion
- stars.rotation.y=time*0.002;
- particles.rotation.y=-time*0.003;
+  atmosphere.rotation.y = time * 0.075;
 
- // Camera movement
- smoothMouse.x+=(targetMouse.x-smoothMouse.x)*0.025;
- smoothMouse.y+=(targetMouse.y-smoothMouse.y)*0.025;
+  orbit1.rotation.z += 0.0008;
 
- camera.position.x=smoothMouse.x;
- camera.position.y=smoothMouse.y;
+  orbit2.rotation.z -= 0.0006;
 
- camera.position.z=
- 7.2+Math.sin(time*0.22)*0.08;
+  stars.rotation.y = time * 0.002;
 
- camera.lookAt(0,0,0);
+  particles.rotation.y = -time * 0.003;
 
- renderer.render(scene,camera);
+  smoothMouse.x +=
+    (targetMouse.x - smoothMouse.x) * 0.025;
+
+  smoothMouse.y +=
+    (targetMouse.y - smoothMouse.y) * 0.025;
+
+  camera.position.x = smoothMouse.x;
+
+  camera.position.y = smoothMouse.y;
+
+  camera.position.z =
+    7.2 + Math.sin(time * 0.22) * 0.08;
+
+  camera.lookAt(0, 0, 0);
+
+  renderer.render(scene, camera);
 }
 
 animate();
 
-// Responsive rendering
+/* RESPONSIVE RENDERING */
 
-window.addEventListener("resize",()=>{
+window.addEventListener("resize", () => {
 
- camera.aspect=
- window.innerWidth/window.innerHeight;
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
 
- camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix();
 
- renderer.setSize(
-  window.innerWidth,
-  window.innerHeight
- );
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
 
- renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio,2)
- );
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
 
 });
 
-// GPU cleanup when page is hidden is handled
-// by the browser. Animation remains lightweight.
+/* PAUSE RENDERING WHEN PAGE IS HIDDEN */
+
+let animationFrame;
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    cancelAnimationFrame(animationFrame);
+  }
+});
 
 </script>
 
