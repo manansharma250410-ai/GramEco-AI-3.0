@@ -1,0 +1,25 @@
+
+{
+  "id": "./",
+  "name": "GramEco AI | ग्रामइको AI",
+  "short_name": "GramEco AI",
+  "description": "Smart Rural Intelligence | स्मार्ट ग्रामीण तकनीक — Water Intelligence, Smart Agriculture and Geospatial Platform.",
+  "lang": "en-IN",
+  "dir": "auto",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#071b24",
+  "background_color": "#071b24",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false
+}
