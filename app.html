@@ -4,495 +4,642 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06111f">
+<meta name="theme-color" content="#071d20">
 <title>GramEco AI 3.0</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Hind:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
-:root {
-  --bg:#06111f;
-  --panel:#0c1b2d;
-  --panel2:#10243a;
-  --text:#edf7ff;
-  --muted:#9bb0c5;
-  --cyan:#42d9f5;
-  --green:#4de0a1;
-  --red:#ff7777;
+:root{
+--bg:#071b1d;--surface:#102a2a;--green:#68e3a5;
+--lime:#c2f078;--text:#f3fff8;--muted:#a4c2b3;
+--border:rgba(255,255,255,.09)
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:radial-gradient(ellipse at 80% 0%,#174b3b,transparent 35%),var(--bg);
+color:var(--text);font-family:Inter,Hind,sans-serif;min-height:100vh
 }
-header {
-  padding:17px 20px;
-  background:var(--panel);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #20374e;
-}
-h1,h2,h3,p {margin-top:0}
-h1 {font-size:22px;color:var(--cyan)}
-main {max-width:1050px;margin:auto;padding:20px}
-.screen {display:none}
-.screen.active {display:block}
-.hero {
-  padding:35px 20px;
-  border-radius:18px;
-  background:linear-gradient(120deg,#0c3345,#10243a);
-  margin-bottom:20px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:13px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid #20374e;
-  border-radius:14px;
-  padding:18px;
-}
-.card h3 {font-size:15px;color:var(--muted)}
-.count {font-size:30px;color:var(--green);font-weight:bold}
-button,select {
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button {
-  background:var(--cyan);
-  color:#06111f;
-}
-.role {
-  width:100%;
-  margin:7px 0;
-  text-align:left;
-}
-.secondary {
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid #29445d;
-}
-.notice {
-  padding:15px;
-  border:1px solid var(--red);
-  background:#351c28;
-  border-radius:12px;
-  overflow-wrap:anywhere;
-}
-.hidden {display:none}
-.muted {color:var(--muted)}
-.module {cursor:pointer}
-.module:hover {border-color:var(--cyan)}
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1450px;margin:auto;padding:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 2px 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:49px;height:49px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#5ee0a0,#c2f078)}
+.brand h1{font-size:20px;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.top-actions{display:flex;gap:8px}
+.pill{border:1px solid var(--border);background:#ffffff0b;color:white;border-radius:30px;padding:10px 14px;font-size:12px;font-weight:700}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff13;border-radius:28px;padding:34px;background:linear-gradient(115deg,#164c3a,#123b35 55%,#123047);margin-bottom:22px}
+.hero:after{content:"🌍";position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(110px,18vw,190px);opacity:.14;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.eyebrow{display:inline-block;background:#b5ed7620;color:var(--lime);padding:7px 12px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+.hero h2{font-size:clamp(29px,5vw,48px);line-height:1.14;font-weight:900;letter-spacing:-1.5px}
+.hero h2 span{color:var(--lime)}
+.hero p{color:#d0e9db;line-height:1.75;margin-top:13px;font-size:14px}
+.hero-bottom,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary{background:var(--lime);color:#10261b;border:0;border-radius:13px;padding:12px 17px;font-weight:900;font-size:13px}
+.secondary,.action{background:#ffffff12;color:white;border:1px solid #ffffff25;border-radius:13px;padding:12px 16px;font-weight:700;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 2px 14px}
+.section-head h3{font-size:19px;font-weight:900}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.module{min-height:185px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:white;background:linear-gradient(145deg,#153633,#102827);border:1px solid var(--border);border-radius:20px;padding:17px;transition:.2s}
+.module:hover{transform:translateY(-4px);border-color:#68e3a577}
+.module-icon{width:49px;height:49px;border-radius:16px;display:grid;place-items:center;font-size:25px;margin-bottom:14px;background:#ffffff12}
+.module h4{font-size:14px;font-weight:800}
+.module p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+.module-arrow{margin-top:auto;padding-top:14px;color:var(--lime);font-size:11px;font-weight:800}
+.dashboard-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:20px}
+.panel{background:linear-gradient(145deg,#153532,#102827);border:1px solid var(--border);border-radius:20px;padding:19px}
+.panel h3{font-size:15px;font-weight:900}
+.panel-sub{color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}
+.weather-main{display:flex;align-items:center;gap:17px;margin-top:20px}
+.weather-emoji{font-size:55px}
+.weather-temp{font-size:38px;font-weight:900}
+.weather-desc{color:var(--muted);font-size:12px;margin-top:5px}
+.weather-details{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.weather-detail{background:#ffffff09;padding:12px;border-radius:12px}
+.weather-detail span{display:block;color:var(--muted);font-size:10px}
+.weather-detail strong{display:block;font-size:13px;margin-top:5px}
+.status{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.5}
+#map{height:230px;border-radius:15px;margin-top:15px;z-index:1}
+.notice{margin-top:15px;padding:14px;border-radius:14px;background:#b5ed7610;border:1px solid #b5ed7625;color:#d9f8dd;font-size:11px;line-height:1.65}
+.page{display:none}
+.page.active{display:block}
+.back{margin-bottom:15px}
+.page-heading{font-size:27px;font-weight:900;margin:8px 0}
+.page-description{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:20px}
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature-item{background:#ffffff08;border:1px solid var(--border);border-radius:15px;padding:17px}
+.feature-item strong{font-size:13px;display:block;margin-bottom:7px}
+.feature-item p{font-size:11px;color:var(--muted);line-height:1.7}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.forecast-day{background:#ffffff09;border-radius:12px;padding:12px 8px;text-align:center}
+.forecast-day small{display:block;color:var(--muted);font-size:10px}
+.forecast-day strong{display:block;font-size:13px;margin-top:8px}
+.forecast-day span{display:block;font-size:20px;margin:7px 0}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.setting-row strong{font-size:13px}
+.setting-row p{font-size:11px;color:var(--muted);margin-top:4px}
+select{background:#183632;color:white;border:1px solid var(--border);border-radius:11px;padding:12px;font-size:12px}
+.footer{text-align:center;color:#78988a;font-size:10px;padding:30px 10px 15px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#e4ffe9;color:#10251a;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:1000;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.app{padding:12px}.hero{padding:24px 19px;border-radius:22px}
+.hero:after{right:-25px;font-size:120px}
+.modules{gap:9px}.module{padding:13px;min-height:178px}
+.module-icon{width:43px;height:43px;font-size:22px}
+.module h4{font-size:12px}.module p{font-size:10px}
+.dashboard-grid{grid-template-columns:1fr}
+.feature-list{grid-template-columns:1fr}
+.forecast{grid-template-columns:repeat(5,minmax(0,1fr));overflow-x:auto}
+.forecast-day{min-width:58px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-  <h1>🌍 GramEco AI 3.0</h1>
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">🌱</div>
   <div>
-    <select id="languageSelect" aria-label="Language">
-      <option value="en">English</option>
-      <option value="hi">हिंदी</option>
-    </select>
+   <h1>GramEco AI <span style="color:var(--lime)">3.0</span></h1>
+   <small id="brandSubtitle">Smart Rural Intelligence Platform</small>
   </div>
+ </div>
+ <div class="top-actions">
+  <button class="pill" id="languageBtn" onclick="setLanguage(currentLang==='en'?'hi':'en')">🌐 हिंदी</button>
+  <button class="pill" onclick="openPage('settings')">⚙️ <span data-en="Settings" data-hi="सेटिंग्स">Settings</span></button>
+ </div>
 </header>
 
-<main>
+<main id="dashboardPage" class="page active">
 
-<section id="roleScreen" class="screen active">
-  <div class="hero">
-    <h2 data-i18n="welcome">Welcome to GramEco AI</h2>
-    <p data-i18n="subtitle">
-      Water intelligence and agricultural insights for rural communities.
-    </p>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow" id="heroEyebrow">🌍 TECHNOLOGY FOR RURAL INDIA</div>
+  <h2 id="heroTitle">Smarter Villages.<br><span>Greener Tomorrow.</span></h2>
+  <p id="heroText">Explore water intelligence, weather insights, agricultural guidance and geospatial technology — all in one place.</p>
+  <div class="hero-bottom">
+   <button class="primary" onclick="scrollToModules()" id="exploreBtn">Explore Features →</button>
+   <button class="secondary" onclick="openPage('about')" id="aboutBtn">Discover GramEco</button>
   </div>
-  <h2 data-i18n="chooseRole">Choose your role</h2>
-  <button class="role" onclick="selectRole('farmer')">🌾 Farmer / किसान</button>
-  <button class="role" onclick="selectRole('student')">🎓 Student / विद्यार्थी</button>
-  <button class="role" onclick="selectRole('visitor')">👤 Visitor / आगंतुक</button>
+ </div>
 </section>
 
-<section id="dashboardScreen" class="screen">
-  <div class="hero">
-    <h2 id="dashboardHeading">Dashboard</h2>
-    <p data-i18n="dashboardSubtitle">
-      Local environmental intelligence for Jobat.
-    </p>
-  </div>
+<div class="section-head" id="modulesSection">
+ <div>
+  <h3 id="modulesHeading">🚀 Explore Our Features</h3>
+  <p id="modulesSubheading">Useful tools designed for people and the planet.</p>
+ </div>
+</div>
 
-  <h2 data-i18n="communityStats">Community Visits</h2>
+<section class="modules">
 
-  <div class="grid">
-    <div class="card">
-      <h3 data-i18n="farmers">Farmers</h3>
-      <div class="count" id="farmerCount">...</div>
-    </div>
-    <div class="card">
-      <h3 data-i18n="students">Students</h3>
-      <div class="count" id="studentCount">...</div>
-    </div>
-    <div class="card">
-      <h3 data-i18n="visitors">Visitors</h3>
-      <div class="count" id="visitorCount">...</div>
-    </div>
-  </div>
+<button class="module" onclick="openPage('water')">
+ <div class="module-icon">💧</div><h4 data-en="Water Intelligence" data-hi="जल जानकारी">Water Intelligence</h4>
+ <p data-en="Understand rainfall, water availability and water challenges." data-hi="वर्षा, पानी की उपलब्धता और जल संबंधी चुनौतियाँ समझें।">Understand rainfall, water availability and water challenges.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
 
-  <div id="statsError" class="notice hidden" style="margin-top:15px;">
-    <strong>Supabase Connection Error</strong>
-    <p id="statsErrorMessage"></p>
-    <button id="retryStatsBtn" style="margin-top:10px;">
-      Retry Connection
-    </button>
-  </div>
+<button class="module" onclick="openPage('weather')">
+ <div class="module-icon">🌦️</div><h4 data-en="Weather Dashboard" data-hi="मौसम डैशबोर्ड">Weather Dashboard</h4>
+ <p data-en="Check current weather, temperature and rainfall forecast." data-hi="मौसम, तापमान और वर्षा का पूर्वानुमान देखें।">Check current weather, temperature and rainfall forecast.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
 
-  <h2 style="margin-top:30px" data-i18n="modules">Intelligence Modules</h2>
+<button class="module" onclick="openPage('crop')">
+ <div class="module-icon">🌾</div><h4 data-en="Crop Advisory" data-hi="फसल सलाह">Crop Advisory</h4>
+ <p data-en="Learn about crop selection and agricultural planning." data-hi="फसल चयन और कृषि योजना के बारे में जानें।">Learn about crop selection and agricultural planning.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
 
-  <div class="grid">
-    <div class="card module" onclick="openModule('water')">
-      💧 <h3 data-i18n="water">Water Intelligence</h3>
-      <p class="muted">Rainfall and water insights</p>
-    </div>
-    <div class="card module" onclick="openModule('crops')">
-      🌱 <h3 data-i18n="crops">Crop Advisory</h3>
-      <p class="muted">Agricultural guidance</p>
-    </div>
-    <div class="card module" onclick="openModule('map')">
-      🗺️ <h3 data-i18n="map">Geospatial Map</h3>
-      <p class="muted">Explore your region</p>
-    </div>
-  </div>
+<button class="module" onclick="openPage('irrigation')">
+ <div class="module-icon">🚿</div><h4 data-en="Irrigation Intelligence" data-hi="सिंचाई जानकारी">Irrigation Intelligence</h4>
+ <p data-en="Understand irrigation needs and efficient water use." data-hi="सिंचाई की जरूरत और पानी का बेहतर उपयोग समझें।">Understand irrigation needs and efficient water use.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
 
-  <button class="secondary" onclick="goBack()" style="margin-top:20px">
-    Change Role
-  </button>
+<button class="module" onclick="openPage('harvesting')">
+ <div class="module-icon">🌧️</div><h4 data-en="Rainwater Harvesting" data-hi="वर्षा जल संचयन">Rainwater Harvesting</h4>
+ <p data-en="Learn how to collect and store rainwater." data-hi="बारिश के पानी को इकट्ठा और संग्रह करना सीखें।">Learn how to collect and store rainwater.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
+
+<button class="module" onclick="openPage('soil')">
+ <div class="module-icon">🌱</div><h4 data-en="Soil Monitoring" data-hi="मिट्टी की निगरानी">Soil Monitoring</h4>
+ <p data-en="Explore soil health, sampling and soil management." data-hi="मिट्टी की गुणवत्ता, नमूने और प्रबंधन समझें।">Explore soil health, sampling and soil management.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
+
+<button class="module" onclick="openPage('geo')">
+ <div class="module-icon">🗺️</div><h4 data-en="Geospatial Explorer" data-hi="भू-स्थानिक एक्सप्लोरर">Geospatial Explorer</h4>
+ <p data-en="Explore the Jobat region on an interactive map." data-hi="इंटरैक्टिव मैप पर जोबट क्षेत्र देखें।">Explore the Jobat region on an interactive map.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
+
+<button class="module" onclick="openPage('pest')">
+ <div class="module-icon">🐛</div><h4 data-en="Pest Monitoring" data-hi="कीट निगरानी">Pest Monitoring</h4>
+ <p data-en="Learn about crop pests, symptoms and prevention." data-hi="फसल के कीट, लक्षण और बचाव के बारे में जानें।">Learn about crop pests, symptoms and prevention.</p>
+ <div class="module-arrow">Explore →</div>
+</button>
+
 </section>
 
-<section id="moduleScreen" class="screen">
-  <button class="secondary" onclick="goDashboard()">← Dashboard</button>
-  <div class="hero" style="margin-top:15px">
-    <h2 id="moduleTitle">Module</h2>
-    <p id="moduleDescription"></p>
-  </div>
+<div class="dashboard-grid">
+<section class="panel">
+ <h3 id="weatherPanelTitle">🌦️ Live Weather — Jobat</h3>
+ <p class="panel-sub" id="weatherPanelSub">Weather information from Open-Meteo</p>
+ <div class="weather-main">
+  <div class="weather-emoji" id="weatherIcon">🌤️</div>
+  <div><div class="weather-temp" id="weatherTemp">--°C</div><div class="weather-desc" id="weatherDesc">Loading weather...</div></div>
+ </div>
+ <div class="weather-details">
+  <div class="weather-detail"><span id="humidityLabel">Humidity</span><strong id="humidityValue">--%</strong></div>
+  <div class="weather-detail"><span id="windLabel">Wind</span><strong id="windValue">-- km/h</strong></div>
+  <div class="weather-detail"><span id="rainLabel">Rain</span><strong id="rainValue">-- mm</strong></div>
+ </div>
+ <div class="status" id="weatherStatus">Connecting to weather service...</div>
+ <div class="actions">
+  <button class="action" onclick="loadWeather()" id="weatherRefreshBtn">↻ Refresh Weather</button>
+  <button class="action" onclick="openPage('weather')" id="fullForecastBtn">Full Forecast →</button>
+ </div>
 </section>
 
-<section id="settingsScreen" class="screen">
-  <h2>Settings / सेटिंग्स</h2>
-  <p>Language / भाषा</p>
-  <select id="settingsLanguage">
-    <option value="en">English</option>
-    <option value="hi">हिंदी</option>
-  </select>
-  <button onclick="goDashboard()">Dashboard</button>
+<section class="panel">
+ <h3 id="mapPanelTitle">🗺️ Jobat Explorer</h3>
+ <p class="panel-sub" id="mapPanelSub">Explore the project demonstration region.</p>
+ <div id="map"></div>
+ <div class="status">📍 Jobat, Alirajpur, Madhya Pradesh</div>
+ <div class="actions"><button class="action" onclick="openPage('geo')" id="openMapBtn">Open Map →</button></div>
 </section>
+</div>
 
+<div class="notice" id="homeNotice">🌱 <strong>GramEco AI 3.0:</strong> A rural-focused environmental intelligence platform connecting water, weather, agriculture and geospatial exploration.</div>
 </main>
 
-<footer>GramEco AI 3.0 · Jobat, Madhya Pradesh</footer>
+<section id="modulePage" class="page">
+ <button class="pill back" onclick="goHome()" id="backBtn">← Back to Dashboard</button>
+ <div class="panel">
+  <div id="modulePageIcon" style="font-size:42px">💧</div>
+  <h2 class="page-heading" id="modulePageTitle"></h2>
+  <p class="page-description" id="modulePageDescription"></p>
+  <div class="feature-list" id="moduleFeatureList"></div>
+  <div class="notice" id="moduleNotice"></div>
+ </div>
+</section>
 
+<section id="weatherPage" class="page">
+ <button class="pill back" onclick="goHome()" id="weatherBack">← Back to Dashboard</button>
+ <div class="panel">
+  <h2 class="page-heading" data-en="🌦️ Weather Dashboard" data-hi="🌦️ मौसम डैशबोर्ड">🌦️ Weather Dashboard</h2>
+  <p class="page-description" data-en="Weather conditions and forecast for Jobat." data-hi="जोबट के मौसम की स्थिति और पूर्वानुमान।">Weather conditions and forecast for Jobat.</p>
+  <div class="weather-main">
+   <div class="weather-emoji" id="fullWeatherIcon">🌤️</div>
+   <div><div class="weather-temp" id="fullWeatherTemp">--°C</div><div class="weather-desc" id="fullWeatherDesc">Loading...</div></div>
+  </div>
+  <div class="weather-details">
+   <div class="weather-detail"><span data-en="Humidity" data-hi="नमी">Humidity</span><strong id="fullHumidity">--%</strong></div>
+   <div class="weather-detail"><span data-en="Wind Speed" data-hi="हवा की गति">Wind Speed</span><strong id="fullWind">-- km/h</strong></div>
+   <div class="weather-detail"><span data-en="Rain" data-hi="वर्षा">Rain</span><strong id="fullRain">-- mm</strong></div>
+  </div>
+  <h3 style="font-size:15px;margin-top:24px" data-en="5-Day Forecast" data-hi="5 दिन का पूर्वानुमान">5-Day Forecast</h3>
+  <div class="forecast" id="forecastList"></div>
+  <div class="status" id="fullWeatherStatus">Weather data is loading.</div>
+  <button class="action" onclick="loadWeather()" style="margin-top:14px" data-en="↻ Update Weather" data-hi="↻ मौसम अपडेट करें">↻ Update Weather</button>
+ </div>
+</section>
+
+<section id="geoPage" class="page">
+ <button class="pill back" onclick="goHome()" id="geoBack">← Back to Dashboard</button>
+ <div class="panel">
+  <h2 class="page-heading" data-en="🗺️ Geospatial Explorer" data-hi="🗺️ भू-स्थानिक एक्सप्लोरर">🗺️ Geospatial Explorer</h2>
+  <p class="page-description" data-en="Explore the Jobat demonstration area using an interactive map." data-hi="इंटरैक्टिव मैप की मदद से जोबट क्षेत्र देखें।">Explore the Jobat demonstration area using an interactive map.</p>
+  <div id="largeMap" style="height:420px;border-radius:15px;z-index:1"></div>
+  <div class="notice" data-en="This is a demonstration location, not verified groundwater, soil or field measurement data." data-hi="यह डेमो स्थान है, प्रमाणित भूजल, मिट्टी या खेत के माप का डेटा नहीं।">This is a demonstration location, not verified groundwater, soil or field measurement data.</div>
+ </div>
+</section>
+
+<section id="settingsPage" class="page">
+ <button class="pill back" onclick="goHome()" id="settingsBack">← Back to Dashboard</button>
+ <div class="panel">
+  <h2 class="page-heading" data-en="⚙️ Settings" data-hi="⚙️ सेटिंग्स">⚙️ Settings</h2>
+  <p class="page-description" data-en="Customize your GramEco AI experience." data-hi="GramEco AI को अपनी जरूरत के अनुसार बदलें।">Customize your GramEco AI experience.</p>
+  <div class="setting-row">
+   <div><strong data-en="App Language" data-hi="ऐप की भाषा">App Language</strong><p data-en="Choose your preferred language." data-hi="अपनी पसंदीदा भाषा चुनें।">Choose your preferred language.</p></div>
+   <select id="languageSelect" onchange="setLanguage(this.value)">
+    <option value="en">English</option><option value="hi">हिंदी</option>
+   </select>
+  </div>
+  <div class="setting-row">
+   <div><strong data-en="Project Location" data-hi="प्रोजेक्ट स्थान">Project Location</strong><p>Jobat, Alirajpur, Madhya Pradesh</p></div><span>📍</span>
+  </div>
+  <div class="setting-row">
+   <div><strong data-en="Platform Version" data-hi="प्लेटफॉर्म संस्करण">Platform Version</strong><p>GramEco AI 3.0</p></div><strong style="color:var(--lime)">3.0</strong>
+  </div>
+ </div>
+</section>
+
+<section id="aboutPage" class="page">
+ <button class="pill back" onclick="goHome()" id="aboutBack">← Back to Dashboard</button>
+ <div class="panel">
+  <div style="font-size:45px">🌍</div>
+  <h2 class="page-heading" data-en="About GramEco AI" data-hi="GramEco AI के बारे में">About GramEco AI</h2>
+  <p class="page-description" data-en="GramEco AI is a rural-focused environmental intelligence project designed to make information about water, weather, agriculture and geospatial systems easier to explore." data-hi="GramEco AI ग्रामीण क्षेत्रों के लिए बनाया गया पर्यावरणीय जानकारी प्लेटफॉर्म है। इसका उद्देश्य पानी, मौसम, कृषि और भू-स्थानिक प्रणालियों की जानकारी को आसान बनाना है।">GramEco AI is a rural-focused environmental intelligence project designed to make information about water, weather, agriculture and geospatial systems easier to explore.</p>
+  <div class="feature-list">
+   <div class="feature-item"><strong>💧 Water Awareness</strong><p>Explore water resources and conservation concepts.</p></div>
+   <div class="feature-item"><strong>🌾 Agriculture</strong><p>Explore agricultural planning and crop information.</p></div>
+   <div class="feature-item"><strong>🌦️ Weather</strong><p>Access weather information for Jobat.</p></div>
+   <div class="feature-item"><strong>🗺️ Geospatial</strong><p>Explore a geographic view of the Jobat region.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">© 2027 GramEco AI 3.0 · Technology for a greener tomorrow 🌱</footer>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
 
-/* KEEP YOUR EXISTING SUPABASE CONNECTION DETAILS HERE.
-   Do not replace these with a new project or a secret key. */
+const LAT=22.42;
+const LON=74.57;
 
-const SUPABASE_URL =
-  "https://mxsprpclaygezmdmkogo.supabase.co";
+let currentLang=localStorage.getItem("grameco_language")||"en";
+let mapInstance=null;
+let largeMapInstance=null;
+let weatherLoaded=false;
 
-const SUPABASE_KEY =
-  "sb_publishable_Znsk6JurRzBHpNpRwtJhew_wE4LT0y";
-
-let currentRole = localStorage.getItem("grameco_role") || "";
-let language = localStorage.getItem("grameco_language") || "en";
-
-const translations = {
-  en: {
-    welcome:"Welcome to GramEco AI",
-    subtitle:"Water intelligence and agricultural insights for rural communities.",
-    chooseRole:"Choose your role",
-    dashboardSubtitle:"Local environmental intelligence for Jobat.",
-    communityStats:"Community Visits",
-    farmers:"Farmers",
-    students:"Students",
-    visitors:"Visitors",
-    modules:"Intelligence Modules",
-    water:"Water Intelligence",
-    crops:"Crop Advisory",
-    map:"Geospatial Map",
-    dashboard:"Dashboard"
-  },
-  hi: {
-    welcome:"GramEco AI में आपका स्वागत है",
-    subtitle:"ग्रामीण समुदायों के लिए जल और कृषि जानकारी।",
-    chooseRole:"अपनी भूमिका चुनें",
-    dashboardSubtitle:"जॉबट के लिए स्थानीय पर्यावरण जानकारी।",
-    communityStats:"समुदाय के विज़िट",
-    farmers:"किसान",
-    students:"विद्यार्थी",
-    visitors:"आगंतुक",
-    modules:"इंटेलिजेंस मॉड्यूल",
-    water:"जल जानकारी",
-    crops:"फसल सलाह",
-    map:"भौगोलिक मानचित्र",
-    dashboard:"डैशबोर्ड"
-  }
+const translations={
+ en:{
+  subtitle:"Smart Rural Intelligence Platform",
+  eyebrow:"🌍 TECHNOLOGY FOR RURAL INDIA",
+  title:'Smarter Villages.<br><span>Greener Tomorrow.</span>',
+  hero:"Explore water intelligence, weather insights, agricultural guidance and geospatial technology — all in one place.",
+  explore:"Explore Features →",about:"Discover GramEco",
+  modules:"🚀 Explore Our Features",
+  modulesSub:"Useful tools designed for people and the planet.",
+  weather:"Loading weather...",loading:"Connecting to weather service...",
+  weatherTitle:"🌦️ Live Weather — Jobat",
+  weatherSub:"Weather information from Open-Meteo",
+  humidity:"Humidity",wind:"Wind",rain:"Rain",
+  refresh:"↻ Refresh Weather",forecast:"Full Forecast →",
+  mapTitle:"🗺️ Jobat Explorer",mapSub:"Explore the project demonstration region.",
+  openMap:"Open Map →",back:"← Back to Dashboard",
+  unavailable:"Weather service is temporarily unavailable. Please check your internet connection.",
+  weatherError:"Could not load weather data. Try refreshing.",
+  moduleNotice:"This section currently provides educational information. Live field measurements and verified local datasets are not connected yet.",
+  settings:"Settings"
+ },
+ hi:{
+  subtitle:"स्मार्ट ग्रामीण इंटेलिजेंस प्लेटफॉर्म",
+  eyebrow:"🌍 ग्रामीण भारत के लिए तकनीक",
+  title:'स्मार्ट गाँव।<br><span>हरित भविष्य।</span>',
+  hero:"जल जानकारी, मौसम, कृषि मार्गदर्शन और भू-स्थानिक तकनीक — सब कुछ एक ही जगह पर देखें।",
+  explore:"सुविधाएँ देखें →",about:"GramEco के बारे में",
+  modules:"🚀 हमारी सुविधाएँ देखें",
+  modulesSub:"लोगों और पर्यावरण के लिए उपयोगी टूल।",
+  weather:"मौसम लोड हो रहा है...",loading:"मौसम सेवा से जुड़ रहे हैं...",
+  weatherTitle:"🌦️ लाइव मौसम — जोबट",
+  weatherSub:"Open-Meteo से मौसम की जानकारी",
+  humidity:"नमी",wind:"हवा",rain:"वर्षा",
+  refresh:"↻ मौसम अपडेट",forecast:"पूरा पूर्वानुमान →",
+  mapTitle:"🗺️ जोबट एक्सप्लोरर",mapSub:"प्रोजेक्ट का डेमो क्षेत्र देखें।",
+  openMap:"मैप खोलें →",back:"← डैशबोर्ड पर वापस",
+  unavailable:"मौसम सेवा अभी उपलब्ध नहीं है। इंटरनेट कनेक्शन जाँचें।",
+  weatherError:"मौसम डेटा नहीं मिल सका। दोबारा कोशिश करें।",
+  moduleNotice:"इस सेक्शन में अभी जानकारी दी गई है। लाइव खेत के माप और प्रमाणित स्थानीय डेटा अभी कनेक्ट नहीं हैं।",
+  settings:"सेटिंग्स"
+ }
 };
 
-function tr(key) {
-  return translations[language][key] || key;
+const modules={
+ water:{
+  icon:"💧",en:"Water Intelligence",hi:"जल जानकारी",
+  descEn:"Explore water availability, rainfall patterns and conservation awareness for rural communities.",
+  descHi:"ग्रामीण क्षेत्रों में पानी की उपलब्धता, वर्षा के पैटर्न और जल संरक्षण के बारे में जानें।",
+  features:[
+   ["🌧️","Rainfall Awareness","Understand how rainfall patterns affect local water resources.","वर्षा की जानकारी","समझें कि वर्षा के पैटर्न स्थानीय जल संसाधनों को कैसे प्रभावित करते हैं।"],
+   ["💦","Water Conservation","Explore ways to reduce water wastage.","जल संरक्षण","पानी की बर्बादी कम करने के तरीके जानें।"],
+   ["🏞️","Water Resources","Learn about ponds, rivers and groundwater.","जल संसाधन","तालाब, नदियों और भूजल के बारे में जानें।"],
+   ["📊","Water Data","Understand why reliable local measurements matter.","जल डेटा","जानें कि सही स्थानीय माप क्यों जरूरी हैं।"]
+  ]
+ },
+ crop:{
+  icon:"🌾",en:"Crop Advisory",hi:"फसल सलाह",
+  descEn:"Explore crop planning, seasonal agriculture and responsible farming practices.",
+  descHi:"फसल योजना, मौसमी कृषि और जिम्मेदार खेती के तरीकों को समझें।",
+  features:[
+   ["🌱","Crop Selection","Learn how climate and soil influence crop choices.","फसल चयन","जलवायु और मिट्टी फसल चयन को कैसे प्रभावित करते हैं।"],
+   ["📅","Seasonal Planning","Understand seasonal crop planning.","मौसमी योजना","मौसम के अनुसार फसल की योजना समझें।"],
+   ["🌿","Farm Practices","Explore sustainable agricultural practices.","खेती के तरीके","टिकाऊ कृषि के तरीकों को जानें।"],
+   ["📋","Field Records","Learn why field records support better decisions.","खेत का रिकॉर्ड","खेत का रिकॉर्ड सही निर्णय लेने में मदद करता है।"]
+  ]
+ },
+ irrigation:{
+  icon:"🚿",en:"Irrigation Intelligence",hi:"सिंचाई जानकारी",
+  descEn:"Understand irrigation methods and efficient water management.",
+  descHi:"सिंचाई के तरीके और पानी का कुशल प्रबंधन समझें।",
+  features:[
+   ["💧","Water Requirements","Learn what influences crop water needs.","पानी की जरूरत","फसल को पानी की जरूरत किन बातों पर निर्भर करती है।"],
+   ["🚿","Irrigation Methods","Explore drip and sprinkler irrigation.","सिंचाई के तरीके","ड्रिप और स्प्रिंकलर सिंचाई समझें।"],
+   ["⏱️","Scheduling","Understand why timing matters.","समय निर्धारण","सिंचाई का सही समय क्यों महत्वपूर्ण है।"],
+   ["♻️","Water Efficiency","Learn ways to reduce water loss.","जल दक्षता","पानी की बर्बादी कम करने के तरीके जानें।"]
+  ]
+ },
+ harvesting:{
+  icon:"🌧️",en:"Rainwater Harvesting",hi:"वर्षा जल संचयन",
+  descEn:"Discover methods to collect, store and conserve rainwater.",
+  descHi:"बारिश के पानी को इकट्ठा करने, संग्रह करने और बचाने के तरीके जानें।",
+  features:[
+   ["🏠","Rooftop Collection","Understand rooftop rainwater collection.","छत से पानी","छत से बारिश का पानी इकट्ठा करना समझें।"],
+   ["🛢️","Storage","Explore rainwater storage systems.","भंडारण","वर्षा जल संग्रह प्रणालियों को जानें।"],
+   ["🌍","Groundwater Recharge","Learn about recharge structures.","भूजल पुनर्भरण","भूजल पुनर्भरण संरचनाओं के बारे में जानें।"],
+   ["📐","Planning","Understand the importance of local rainfall data.","योजना","स्थानीय वर्षा डेटा की अहमियत समझें।"]
+  ]
+ },
+ soil:{
+  icon:"🌱",en:"Soil Monitoring",hi:"मिट्टी की निगरानी",
+  descEn:"Learn about soil health, sampling and responsible soil management.",
+  descHi:"मिट्टी की गुणवत्ता, नमूने और सही मिट्टी प्रबंधन के बारे में जानें।",
+  features:[
+   ["🧪","Soil Testing","Understand soil testing and laboratory reports.","मिट्टी परीक्षण","मिट्टी की जाँच और रिपोर्ट समझें।"],
+   ["🌿","Soil Health","Learn about soil organic matter and nutrients.","मिट्टी की गुणवत्ता","मिट्टी के पोषक तत्व और जैविक पदार्थ समझें।"],
+   ["📍","Sample Locations","Understand how sample locations are recorded.","नमूना स्थान","मिट्टी के नमूनों के स्थान कैसे दर्ज होते हैं।"],
+   ["♻️","Soil Conservation","Explore erosion prevention.","मृदा संरक्षण","मिट्टी के कटाव को रोकने के तरीके जानें।"]
+  ]
+ },
+ pest:{
+  icon:"🐛",en:"Pest Monitoring",hi:"कीट निगरानी",
+  descEn:"Learn about common crop pests, warning signs and responsible pest management.",
+  descHi:"फसल के सामान्य कीट, उनके संकेत और जिम्मेदार कीट प्रबंधन के बारे में जानें।",
+  features:[
+   ["🔍","Pest Awareness","Learn to recognize common pest problems.","कीट पहचान","सामान्य कीट समस्याओं को पहचानना सीखें।"],
+   ["🍃","Crop Symptoms","Understand signs of crop stress.","फसल के लक्षण","फसल पर दिखने वाले तनाव के संकेत समझें।"],
+   ["🛡️","Prevention","Explore integrated pest management concepts.","बचाव","एकीकृत कीट प्रबंधन के तरीके जानें।"],
+   ["📸","Field Observation","Understand the importance of field observations.","खेत निरीक्षण","खेत का निरीक्षण क्यों जरूरी है।"]
+  ]
+ }
+};
+
+function setLanguage(lang){
+ currentLang=lang;
+ localStorage.setItem("grameco_language",lang);
+ document.documentElement.lang=lang;
+ const t=translations[lang];
+
+ document.getElementById("brandSubtitle").textContent=t.subtitle;
+ document.getElementById("heroEyebrow").textContent=t.eyebrow;
+ document.getElementById("heroTitle").innerHTML=t.title;
+ document.getElementById("heroText").textContent=t.hero;
+ document.getElementById("exploreBtn").textContent=t.explore;
+ document.getElementById("aboutBtn").textContent=t.about;
+ document.getElementById("modulesHeading").textContent=t.modules;
+ document.getElementById("modulesSubheading").textContent=t.modulesSub;
+ document.getElementById("weatherPanelTitle").textContent=t.weatherTitle;
+ document.getElementById("weatherPanelSub").textContent=t.weatherSub;
+ document.getElementById("humidityLabel").textContent=t.humidity;
+ document.getElementById("windLabel").textContent=t.wind;
+ document.getElementById("rainLabel").textContent=t.rain;
+ document.getElementById("weatherRefreshBtn").textContent=t.refresh;
+ document.getElementById("fullForecastBtn").textContent=t.forecast;
+ document.getElementById("mapPanelTitle").textContent=t.mapTitle;
+ document.getElementById("mapPanelSub").textContent=t.mapSub;
+ document.getElementById("openMapBtn").textContent=t.openMap;
+ document.getElementById("languageBtn").textContent=lang==="en"?"🌐 हिंदी":"🌐 English";
+ document.getElementById("languageSelect").value=lang;
+
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=lang==="hi"?el.dataset.hi:el.dataset.en;
+ });
+
+ ["backBtn","weatherBack","geoBack","settingsBack","aboutBack"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=t.back;
+ });
+
+ document.querySelectorAll(".module-arrow").forEach(el=>{
+  el.textContent=lang==="hi"?"देखें →":"Explore →";
+ });
+
+ document.getElementById("weatherDesc").textContent=weatherLoaded?document.getElementById("weatherDesc").textContent:t.weather;
 }
 
-function applyLanguage() {
-  document.documentElement.lang = language;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    el.textContent = tr(el.dataset.i18n);
+function toggleLanguage(){
+ setLanguage(currentLang==="en"?"hi":"en");
+}
+
+function scrollToModules(){
+ document.getElementById("modulesSection").scrollIntoView({behavior:"smooth"});
+}
+
+function openPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(name+"Page");
+ if(!target)return;
+ target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(name==="geo")setTimeout(initLargeMap,200);
+ if(name==="weather")loadWeather();
+}
+
+function goHome(){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("dashboardPage").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openModule(key){
+ const m=modules[key];
+ if(!m)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("modulePage").classList.add("active");
+
+ document.getElementById("modulePageIcon").textContent=m.icon;
+ document.getElementById("modulePageTitle").textContent=currentLang==="hi"?m.hi:m.en;
+ document.getElementById("modulePageDescription").textContent=currentLang==="hi"?m.descHi:m.descEn;
+
+ const list=document.getElementById("moduleFeatureList");
+ list.innerHTML="";
+ m.features.forEach(f=>{
+  const item=document.createElement("div");
+  item.className="feature-item";
+  const strong=document.createElement("strong");
+  strong.textContent=f[0]+" "+(currentLang==="hi"?f[3]:f[1]);
+  const p=document.createElement("p");
+  p.textContent=currentLang==="hi"?f[4]:f[2];
+  item.append(strong,p);
+  list.appendChild(item);
+ });
+ document.getElementById("moduleNotice").textContent=translations[currentLang].moduleNotice;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".module").forEach((btn,index)=>{
+ const keys=["water","weather","crop","irrigation","harvesting","soil","geo","pest"];
+ btn.addEventListener("click",()=>openModule(keys[index]));
+});
+
+// Weather service: Open-Meteo, no API key required.
+function weatherDescription(code){
+ const map={
+  0:["☀️","Clear sky","साफ आसमान"],
+  1:["🌤️","Mainly clear","अधिकतर साफ"],
+  2:["⛅","Partly cloudy","आंशिक बादल"],
+  3:["☁️","Overcast","बादल छाए हुए"],
+  45:["🌫️","Fog","कोहरा"],
+  48:["🌫️","Fog","कोहरा"],
+  51:["🌦️","Light drizzle","हल्की बूंदाबांदी"],
+  53:["🌦️","Drizzle","बूंदाबांदी"],
+  55:["🌧️","Dense drizzle","तेज बूंदाबांदी"],
+  61:["🌧️","Light rain","हल्की बारिश"],
+  63:["🌧️","Moderate rain","मध्यम बारिश"],
+  65:["🌧️","Heavy rain","भारी बारिश"],
+  80:["🌦️","Rain showers","बारिश की बौछारें"],
+  81:["🌧️","Rain showers","बारिश की बौछारें"],
+  82:["⛈️","Heavy showers","तेज बारिश"],
+  95:["⛈️","Thunderstorm","आंधी-तूफान"]
+ };
+ return map[code]||["🌤️","Weather conditions","मौसम की स्थिति"];
+}
+
+async function loadWeather(){
+ const status=document.getElementById("weatherStatus");
+ status.textContent=translations[currentLang].loading;
+
+ const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5`;
+
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Weather API request failed");
+  const data=await response.json();
+  const c=data.current;
+  const desc=weatherDescription(c.weather_code);
+  const label=currentLang==="hi"?desc[2]:desc[1];
+
+  document.getElementById("weatherIcon").textContent=desc[0];
+  document.getElementById("weatherTemp").textContent=Math.round(c.temperature_2m)+"°C";
+  document.getElementById("weatherDesc").textContent=label;
+  document.getElementById("humidityValue").textContent=c.relative_humidity_2m+"%";
+  document.getElementById("windValue").textContent=Math.round(c.wind_speed_10m)+" km/h";
+  document.getElementById("rainValue").textContent=c.precipitation+" mm";
+
+  document.getElementById("fullWeatherIcon").textContent=desc[0];
+  document.getElementById("fullWeatherTemp").textContent=Math.round(c.temperature_2m)+"°C";
+  document.getElementById("fullWeatherDesc").textContent=label;
+  document.getElementById("fullHumidity").textContent=c.relative_humidity_2m+"%";
+  document.getElementById("fullWind").textContent=Math.round(c.wind_speed_10m)+" km/h";
+  document.getElementById("fullRain").textContent=c.precipitation+" mm";
+
+  document.getElementById("weatherStatus").textContent="Updated: "+new Date(c.time).toLocaleString();
+  document.getElementById("fullWeatherStatus").textContent="Source: Open-Meteo · "+c.time;
+
+  const daily=data.daily;
+  const forecast=document.getElementById("forecastList");
+  forecast.innerHTML="";
+  daily.time.forEach((date,i)=>{
+   const w=weatherDescription(daily.weather_code[i]);
+   const day=new Date(date+"T12:00:00").toLocaleDateString(currentLang==="hi"?"hi-IN":"en-IN",{weekday:"short"});
+   const div=document.createElement("div");
+   div.className="forecast-day";
+   const small=document.createElement("small");small.textContent=day;
+   const icon=document.createElement("span");icon.textContent=w[0];
+   const strong=document.createElement("strong");
+   strong.textContent=Math.round(daily.temperature_2m_max[i])+"° / "+Math.round(daily.temperature_2m_min[i])+"°";
+   div.append(small,icon,strong);
+   forecast.appendChild(div);
   });
-
-  document.getElementById("languageSelect").value = language;
-  document.getElementById("settingsLanguage").value = language;
-
-  updateDashboardHeading();
+  weatherLoaded=true;
+ }catch(error){
+  status.textContent=translations[currentLang].weatherError;
+  document.getElementById("fullWeatherStatus").textContent=translations[currentLang].unavailable;
+  console.error(error);
+ }
 }
 
-function changeLanguage(value) {
-  language = value;
-  localStorage.setItem("grameco_language", language);
-  applyLanguage();
+function initMap(){
+ if(mapInstance||!window.L)return;
+ mapInstance=L.map("map").setView([LAT,LON],11);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:"&copy; OpenStreetMap contributors",maxZoom:19
+ }).addTo(mapInstance);
+ L.marker([LAT,LON]).addTo(mapInstance).bindPopup("Jobat, Alirajpur").openPopup();
 }
 
-document.getElementById("languageSelect")
-  .addEventListener("change", e => changeLanguage(e.target.value));
-
-document.getElementById("settingsLanguage")
-  .addEventListener("change", e => changeLanguage(e.target.value));
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
+function initLargeMap(){
+ if(largeMapInstance||!window.L)return;
+ largeMapInstance=L.map("largeMap").setView([LAT,LON],12);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:"&copy; OpenStreetMap contributors",maxZoom:19
+ }).addTo(largeMapInstance);
+ L.marker([LAT,LON]).addTo(largeMapInstance).bindPopup("Jobat, Madhya Pradesh").openPopup();
+ setTimeout(()=>largeMapInstance.invalidateSize(),250);
 }
 
-function updateDashboardHeading() {
-  document.getElementById("dashboardHeading").textContent =
-    tr("dashboard") + (currentRole ? " · " + currentRole : "");
+let toastTimer;
+function showToast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
 
-function showStatsError(message) {
-  const box = document.getElementById("statsError");
-  const text = document.getElementById("statsErrorMessage");
-
-  box.classList.remove("hidden");
-  text.textContent = message;
-  console.error("[GramEco Supabase]", message);
-}
-
-function clearStatsError() {
-  document.getElementById("statsError").classList.add("hidden");
-  document.getElementById("statsErrorMessage").textContent = "";
-}
-
-async function supabaseRPC(functionName, body) {
-  const response = await fetch(
-    SUPABASE_URL + "/rest/v1/rpc/" + functionName,
-    {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer " + SUPABASE_KEY,
-        "Accept":"application/json"
-      },
-      body:JSON.stringify(body)
-    }
-  );
-
-  const rawText = await response.text();
-  let result = null;
-
-  if (rawText.trim()) {
-    try {
-      result = JSON.parse(rawText);
-    } catch {
-      result = rawText;
-    }
-  }
-
-  if (!response.ok) {
-    const details =
-      typeof result === "object" && result !== null
-        ? [
-            result.message,
-            result.details,
-            result.hint,
-            result.code
-          ].filter(Boolean).join(" | ")
-        : String(result || "No response details");
-
-    throw new Error(
-      "HTTP " + response.status + " " +
-      response.statusText + ": " + details
-    );
-  }
-
-  return result;
-}
-
-async function loadStats() {
-  const ids = ["farmerCount","studentCount","visitorCount"];
-
-  ids.forEach(id => {
-    document.getElementById(id).textContent = "...";
-  });
-
-  clearStatsError();
-
-  try {
-    const data = await supabaseRPC("get_role_visit_stats", {});
-
-    if (!Array.isArray(data)) {
-      throw new Error("Unexpected API response: " + JSON.stringify(data));
-    }
-
-    const counts = {
-      farmer:0,
-      student:0,
-      visitor:0
-    };
-
-    data.forEach(item => {
-      if (item && Object.prototype.hasOwnProperty.call(counts,item.role)) {
-        const value = Number(item.visit_count);
-
-        if (!Number.isFinite(value)) {
-          throw new Error("Invalid visit_count for " + item.role);
-        }
-
-        counts[item.role] = value;
-      }
-    });
-
-    document.getElementById("farmerCount").textContent =
-      counts.farmer.toLocaleString();
-
-    document.getElementById("studentCount").textContent =
-      counts.student.toLocaleString();
-
-    document.getElementById("visitorCount").textContent =
-      counts.visitor.toLocaleString();
-
-  } catch(error) {
-    ids.forEach(id => {
-      document.getElementById(id).textContent = "—";
-    });
-    showStatsError(error.message);
-  }
-}
-
-async function recordVisit(role) {
-  const validRoles = ["farmer","student","visitor"];
-
-  if (!validRoles.includes(role)) {
-    showStatsError("Invalid role: " + role);
-    return;
-  }
-
-  const key = "grameco_visit_" + role;
-
-  if (sessionStorage.getItem(key)) {
-    return;
-  }
-
-  try {
-    await supabaseRPC("record_role_visit", {
-      p_role:role
-    });
-
-    sessionStorage.setItem(key,"1");
-    await loadStats();
-
-  } catch(error) {
-    showStatsError("Visit recording failed: " + error.message);
-  }
-}
-
-async function selectRole(role) {
-  currentRole = role;
-  localStorage.setItem("grameco_role",role);
-
-  showScreen("dashboardScreen");
-  updateDashboardHeading();
-
-  await loadStats();
-  await recordVisit(role);
-}
-
-function goBack() {
-  showScreen("roleScreen");
-}
-
-function goDashboard() {
-  showScreen("dashboardScreen");
-  updateDashboardHeading();
-  loadStats();
-}
-
-function openModule(module) {
-  const modules = {
-    water:{
-      en:"Water Intelligence",
-      hi:"जल जानकारी",
-      descEn:"Water intelligence module. Live data integrations should be configured before displaying real measurements.",
-      descHi:"जल जानकारी मॉड्यूल। वास्तविक माप दिखाने से पहले लाइव डेटा कनेक्शन कॉन्फ़िगर करना जरूरी है।"
-    },
-    crops:{
-      en:"Crop Advisory",
-      hi:"फसल सलाह",
-      descEn:"Agricultural advisory module. Recommendations require reliable local soil and weather data.",
-      descHi:"कृषि सलाह मॉड्यूल। सलाह के लिए भरोसेमंद स्थानीय मिट्टी और मौसम डेटा जरूरी है।"
-    },
-    map:{
-      en:"Geospatial Map",
-      hi:"भौगोलिक मानचित्र",
-      descEn:"Jobat prototype location: 22.42° N, 74.57° E.",
-      descHi:"जॉबट प्रोटोटाइप स्थान: 22.42° उत्तर, 74.57° पूर्व।"
-    }
-  };
-
-  const item = modules[module];
-  if (!item) return;
-
-  document.getElementById("moduleTitle").textContent =
-    language === "hi" ? item.hi : item.en;
-
-  document.getElementById("moduleDescription").textContent =
-    language === "hi" ? item.descHi : item.descEn;
-
-  showScreen("moduleScreen");
-}
-
-document.getElementById("retryStatsBtn")
-  .addEventListener("click",loadStats);
-
-applyLanguage();
-
-if (currentRole) {
-  showScreen("dashboardScreen");
-  updateDashboardHeading();
-  loadStats();
-}
+window.addEventListener("DOMContentLoaded",()=>{
+ setLanguage(currentLang);
+ initMap();
+ loadWeather();
+});
 </script>
-
 </body>
 </html>
