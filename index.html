@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061426">
+
+<meta name="description" content="GramEco AI 3.0 - Water Intelligence, Agriculture and Geospatial Platform">
+
+<title>GramEco AI 3.0</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #061426;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.language-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 35px;
+}
+
+.language-select {
+    background: #10263b;
+    color: white;
+    border: 1px solid #31516c;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    outline: none;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #38bdf8;
+    border-radius: 50%;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 0 35px #0ea5e955;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+h1 span {
+    color: #38bdf8;
+}
+
+.subtitle {
+    color: #a9c5d8;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.launch-button {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 12px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.25s;
+}
+
+.launch-button:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+.footer {
+    margin-top: 45px;
+    color: #71869a;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px #0ea5e955;
+    }
+
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 45px #0ea5e988;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="language-area">
+        <select
+            class="language-select"
+            id="languageSelect"
+            aria-label="Select language"
+        >
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <div class="logo" aria-hidden="true">
+        🌍
+    </div>
+
+    <h1>
+        GramEco <span>AI</span>
+    </h1>
+
+    <p class="subtitle" id="subtitle">
+        पानी की समझ • कृषि • भू-स्थानिक तकनीक
+    </p>
+
+    <a
+        class="launch-button"
+        id="launchButton"
+        href="./intro.html"
+    >
+        GramEco AI शुरू करें
+    </a>
+
+    <div class="footer">
+        <p id="locationText">
+            ग्रामीण नवाचार के लिए निर्मित
+        </p>
+
+        <p id="location">
+            जोबट, मध्य प्रदेश, भारत
+        </p>
+
+        <p>© 2027 GramEco AI</p>
+    </div>
+
+</main>
+
+<script>
+const translations = {
+
+    hi: {
+        subtitle:
+            "पानी की समझ • कृषि • भू-स्थानिक तकनीक",
+
+        launch:
+            "GramEco AI शुरू करें",
+
+        description:
+            "ग्रामीण नवाचार के लिए निर्मित",
+
+        location:
+            "जोबट, मध्य प्रदेश, भारत"
+    },
+
+    en: {
+        subtitle:
+            "Water Intelligence • Agriculture • Geospatial Technology",
+
+        launch:
+            "Enter GramEco AI",
+
+        description:
+            "Built for Rural Innovation",
+
+        location:
+            "Jobat, Madhya Pradesh, India"
+    }
+
+};
+
+const languageSelect =
+    document.getElementById("languageSelect");
+
+function applyLanguage(language) {
+
+    const selected =
+        translations[language] ? language : "hi";
+
+    document.documentElement.lang = selected;
+
+    document.getElementById("subtitle").textContent =
+        translations[selected].subtitle;
+
+    document.getElementById("launchButton").textContent =
+        translations[selected].launch;
+
+    document.getElementById("locationText").textContent =
+        translations[selected].description;
+
+    document.getElementById("location").textContent =
+        translations[selected].location;
+
+    languageSelect.value = selected;
+
+    try {
+        localStorage.setItem(
+            "grameco_language",
+            selected
+        );
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
+}
+
+let savedLanguage = "hi";
+
+try {
+    savedLanguage =
+        localStorage.getItem("grameco_language") || "hi";
+} catch (error) {
+    savedLanguage = "hi";
+}
+
+applyLanguage(savedLanguage);
+
+languageSelect.addEventListener("change", function () {
+    applyLanguage(this.value);
+});
+</script>
+
+</body>
+</html>
