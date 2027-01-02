@@ -1,0 +1,620 @@
+
+/* =========================================================
+   GRAMECO AI 3.0
+   FILE 11 / 50 — responsive.css
+   Complete Responsive Layout System
+   ========================================================= */
+
+/* =========================
+   RESPONSIVE BASE
+   ========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+pre,
+code {
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   FLUID TYPOGRAPHY
+   ========================= */
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  line-height: 1.4;
+}
+
+p,
+li,
+label {
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   RESPONSIVE CONTAINERS
+   ========================= */
+
+.container,
+.page-container {
+  width: min(100% - 40px, 1440px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 250px), 1fr)
+  );
+  gap: 18px;
+}
+
+.responsive-flex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* =========================
+   LARGE DESKTOP
+   1200px AND ABOVE
+   ========================= */
+
+@media (min-width: 1200px) {
+  .container,
+  .page-container {
+    width: min(100% - 56px, 1440px);
+  }
+
+  .dashboard-content {
+    width: min(100% - 56px, 1440px);
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .agriculture-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .weather-overview {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* =========================
+   LAPTOP AND SMALL DESKTOP
+   761px TO 1199px
+   ========================= */
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  .container,
+  .page-container {
+    width: min(100% - 36px, 1100px);
+  }
+
+  .dashboard-content {
+    width: min(100% - 36px, 1100px);
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agriculture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team-credit {
+    padding: 32px 25px;
+  }
+}
+
+/* =========================
+   TABLET
+   600px TO 760px
+   ========================= */
+
+@media (min-width: 600px) and (max-width: 760px) {
+  .container,
+  .page-container {
+    width: calc(100% - 30px);
+  }
+
+  .dashboard-content {
+    width: calc(100% - 30px);
+  }
+
+  .dashboard-header {
+    align-items: center;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agriculture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-credit {
+    padding: 27px 20px;
+  }
+}
+
+/* =========================
+   MOBILE
+   480px TO 599px
+   ========================= */
+
+@media (min-width: 480px) and (max-width: 599px) {
+  .container,
+  .page-container {
+    width: calc(100% - 26px);
+  }
+
+  .dashboard-content {
+    width: calc(100% - 26px);
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .dashboard-stats,
+  .agriculture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-credit {
+    padding: 24px 16px;
+  }
+
+  .team-member-name {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+   BELOW 480px
+   ========================= */
+
+@media (max-width: 479px) {
+  .container,
+  .page-container {
+    width: calc(100% - 22px);
+  }
+
+  .dashboard-content {
+    width: calc(100% - 22px);
+    padding-top: 12px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 13px;
+  }
+
+  .dashboard-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .dashboard-brand {
+    width: 100%;
+  }
+
+  .dashboard-brand-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .dashboard-stats,
+  .agriculture-grid,
+  .weather-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-welcome {
+    padding: 22px 17px;
+  }
+
+  .dashboard-welcome::after {
+    right: 1%;
+    font-size: 5rem;
+  }
+
+  .dashboard-section {
+    margin-top: 23px;
+  }
+
+  .dashboard-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stat-card,
+  .agriculture-card {
+    padding: 16px;
+  }
+
+  .weather-main-card,
+  .water-overview-card {
+    padding: 17px;
+  }
+
+  /* Team Credit */
+
+  .team-credit {
+    margin-top: 14px;
+    padding: 23px 13px;
+    border-radius: 19px;
+  }
+
+  .team-credit-heading {
+    font-size: 1.5rem;
+  }
+
+  .team-credit-subheading {
+    margin-top: 7px;
+    margin-bottom: 16px;
+
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+  }
+
+  .team-member {
+    padding: 14px 3px;
+  }
+
+  .team-member-name {
+    font-size: 1.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .team-member-secondary .team-member-name {
+    font-size: 1.4rem;
+  }
+
+  .team-member-role {
+    font-size: 0.81rem;
+    line-height: 1.6;
+  }
+
+  .team-created-by {
+    font-size: 0.79rem;
+  }
+
+  .team-leader-label {
+    font-size: 0.65rem;
+  }
+
+  /* Reusable components */
+
+  .ui-panel {
+    padding: 15px;
+  }
+
+  .ui-modal {
+    width: 100%;
+    max-height: 88vh;
+    padding: 17px;
+  }
+
+  .ui-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .ui-modal-footer .ui-btn {
+    width: 100%;
+  }
+
+  .ui-grid-2,
+  .ui-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-btn {
+    min-height: 42px;
+  }
+
+  .ui-toast-container {
+    top: 9px;
+    right: 9px;
+    width: calc(100vw - 18px);
+  }
+}
+
+/* =========================
+   VERY SMALL DEVICES
+   BELOW 360px
+   ========================= */
+
+@media (max-width: 359px) {
+  .container,
+  .page-container,
+  .dashboard-content {
+    width: calc(100% - 18px);
+  }
+
+  .dashboard-brand-name {
+    font-size: 0.92rem;
+  }
+
+  .dashboard-brand-subtitle {
+    font-size: 0.68rem;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 1.55rem;
+  }
+
+  .team-credit {
+    padding: 20px 10px;
+  }
+
+  .team-member-name {
+    font-size: 1.35rem;
+  }
+
+  .team-member-secondary .team-member-name {
+    font-size: 1.25rem;
+  }
+
+  .weather-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-tabs {
+    gap: 3px;
+  }
+
+  .ui-tab {
+    padding: 8px 10px;
+    font-size: 0.74rem;
+  }
+}
+
+/* =========================
+   LANDSCAPE MOBILE
+   ========================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .ui-modal {
+    max-height: 92vh;
+  }
+
+  .dashboard-welcome {
+    padding: 20px;
+  }
+}
+
+/* =========================
+   RESPONSIVE TABLES
+   ========================= */
+
+.responsive-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.responsive-table-wrapper table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.responsive-table-wrapper th,
+.responsive-table-wrapper td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* =========================
+   RESPONSIVE MAPS
+   ========================= */
+
+.map-container,
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.map-container {
+  min-height: 300px;
+}
+
+.map-container canvas,
+.map-container .leaflet-container,
+.map-wrapper canvas,
+.map-wrapper .leaflet-container {
+  max-width: 100%;
+}
+
+/* =========================
+   TOUCH DEVICE SUPPORT
+   ========================= */
+
+@media (hover: none) and (pointer: coarse) {
+  .stat-card:hover,
+  .agriculture-card:hover {
+    transform: none;
+  }
+
+  .ui-btn,
+  .ui-icon-btn {
+    min-height: 44px;
+  }
+
+  .ui-tooltip-content {
+    display: none;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================
+   PRINT
+   ========================= */
+
+@media print {
+  body {
+    overflow: visible;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .dashboard-header-actions,
+  .ui-btn,
+  .ui-toast-container {
+    display: none !important;
+  }
+
+  .dashboard,
+  .dashboard-content {
+    width: 100%;
+    padding: 0;
+  }
+
+  .dashboard-welcome,
+  .team-credit,
+  .stat-card,
+  .agriculture-card {
+    color: #000000;
+    background: #ffffff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .team-member-name,
+  .dashboard-welcome h1 {
+    color: #000000;
+    text-shadow: none;
+  }
+}
+
+/* =========================================================
+   END OF FILE 11
+   ========================================================= */
