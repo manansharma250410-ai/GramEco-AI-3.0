@@ -1,0 +1,615 @@
+
+/* =========================================================
+   GRAMECO AI 3.0
+   FILE 16 / 50 — state-manager.js
+   Central Application State Management
+   ========================================================= */
+
+(function (window, document) {
+  "use strict";
+
+  /* -------------------------------------------------------
+     1. INITIAL STATE
+  ------------------------------------------------------- */
+
+  const initialState = {
+    app: {
+      initialized: false,
+      version: "3.0",
+      online: navigator.onLine,
+      loading: false,
+      activeSection: "dashboard",
+      lastUpdated: null
+    },
+
+    user: {
+      role: null,
+      language: "en",
+      theme: "dark",
+      locationPermission: "unknown"
+    },
+
+    location: {
+      latitude: 22.42,
+      longitude: 74.57,
+      accuracy: null,
+      source: "default",
+      updatedAt: null
+    },
+
+    weather: {
+      current: null,
+      forecast: [],
+      loading: false,
+      error: null,
+      lastUpdated: null
+    },
+
+    water: {
+      status: null,
+      groundwater: null,
+      rainfall: null,
+      irrigation: null,
+      harvesting: null,
+      loading: false,
+      error: null,
+      lastUpdated: null
+    },
+
+    agriculture: {
+      selectedCrop: null,
+      cropRecommendations: [],
+      cropCalendar: [],
+      farmAdvisory: [],
+      loading: false,
+      error: null
+    },
+
+    soil: {
+      samples: [],
+      analysis: null,
+      health: null,
+      loading: false,
+      error: null
+    },
+
+    pests: {
+      observations: [],
+      advisories: [],
+      loading: false,
+      error: null
+    },
+
+    map: {
+      initialized: false,
+      activeLayer: "street",
+      center: [22.42, 74.57],
+      zoom: 11,
+      markers: [],
+      selectedMarker: null
+    },
+
+    notifications: {
+      items: [],
+      unreadCount: 0
+    },
+
+    ai: {
+      available: false,
+      assistantOpen: false,
+      processing: false
+    },
+
+    ui: {
+      sidebarOpen: false,
+      mobileMenuOpen: false,
+      modalOpen: false,
+      searchOpen: false
+    },
+
+    errors: []
+  };
+
+  /* -------------------------------------------------------
+     2. STATE STORAGE
+  ------------------------------------------------------- */
+
+  let state = deepClone(initialState);
+
+  const listeners = new Map();
+
+  let updateVersion = 0;
+
+  /* -------------------------------------------------------
+     3. DEEP CLONE
+  ------------------------------------------------------- */
+
+  function deepClone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  /* -------------------------------------------------------
+     4. PATH HELPERS
+  ------------------------------------------------------- */
+
+  function getPathValue(object, path) {
+    if (!path || typeof path !== "string") {
+      return undefined;
+    }
+
+    return path.split(".").reduce(
+      function (current, key) {
+        if (
+          current === null ||
+          current === undefined
+        ) {
+          return undefined;
+        }
+
+        return current[key];
+      },
+      object
+    );
+  }
+
+  function setPathValue(object, path, value) {
+    if (!path || typeof path !== "string") {
+      return false;
+    }
+
+    const keys = path.split(".");
+
+    if (
+      keys.some(function (key) {
+        return !key || key === "__proto__" ||
+          key === "constructor" || key === "prototype";
+      })
+    ) {
+      return false;
+    }
+
+    let current = object;
+
+    for (let i = 0; i < keys.length - 1; i++) {
+      const key = keys[i];
+
+      if (
+        !current[key] ||
+        typeof current[key] !== "object"
+      ) {
+        current[key] = {};
+      }
+
+      current = current[key];
+    }
+
+    current[keys[keys.length - 1]] = value;
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     5. STATE GETTER
+  ------------------------------------------------------- */
+
+  function getState(path) {
+    if (!path) {
+      return deepClone(state);
+    }
+
+    const value = getPathValue(state, path);
+
+    if (value === undefined) {
+      return undefined;
+    }
+
+    return deepClone(value);
+  }
+
+  /* -------------------------------------------------------
+     6. STATE CHANGE EVENTS
+  ------------------------------------------------------- */
+
+  function notifyListeners(path, value, previousValue) {
+    const eventData = {
+      path: path,
+      value: deepClone(value),
+      previousValue: deepClone(previousValue),
+      version: updateVersion,
+      timestamp: Date.now()
+    };
+
+    listeners.forEach(function (callbacks, key) {
+      if (
+        key === path ||
+        key === "*" ||
+        path.startsWith(key + ".")
+      ) {
+        callbacks.forEach(function (callback) {
+          try {
+            callback(eventData);
+          } catch (error) {
+            console.error(
+              "[GramEco State] Listener error:",
+              error
+            );
+          }
+        });
+      }
+    });
+
+    document.dispatchEvent(
+      new CustomEvent("grameco:state-change", {
+        detail: eventData
+      })
+    );
+  }
+
+  /* -------------------------------------------------------
+     7. UPDATE STATE
+  ------------------------------------------------------- */
+
+  function setState(path, value) {
+    const previousValue = getPathValue(
+      state,
+      path
+    );
+
+    if (
+      previousValue !== undefined &&
+      JSON.stringify(previousValue) ===
+      JSON.stringify(value)
+    ) {
+      return false;
+    }
+
+    if (!setPathValue(state, path, value)) {
+      return false;
+    }
+
+    updateVersion++;
+
+    state.app.lastUpdated = Date.now();
+
+    notifyListeners(
+      path,
+      value,
+      previousValue
+    );
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     8. MULTIPLE STATE UPDATES
+  ------------------------------------------------------- */
+
+  function setMultiple(updates) {
+    if (
+      !updates ||
+      typeof updates !== "object" ||
+      Array.isArray(updates)
+    ) {
+      return false;
+    }
+
+    Object.keys(updates).forEach(function (path) {
+      setState(path, updates[path]);
+    });
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     9. SUBSCRIBE TO STATE
+  ------------------------------------------------------- */
+
+  function subscribe(path, callback) {
+    if (
+      typeof callback !== "function" ||
+      typeof path !== "string"
+    ) {
+      return function () {};
+    }
+
+    if (!listeners.has(path)) {
+      listeners.set(path, new Set());
+    }
+
+    listeners.get(path).add(callback);
+
+    return function unsubscribe() {
+      const callbacks = listeners.get(path);
+
+      if (!callbacks) return;
+
+      callbacks.delete(callback);
+
+      if (callbacks.size === 0) {
+        listeners.delete(path);
+      }
+    };
+  }
+
+  /* -------------------------------------------------------
+     10. LOCATION HELPERS
+  ------------------------------------------------------- */
+
+  function updateLocation(location) {
+    if (
+      !location ||
+      typeof location.latitude !== "number" ||
+      typeof location.longitude !== "number"
+    ) {
+      return false;
+    }
+
+    if (
+      !Number.isFinite(location.latitude) ||
+      !Number.isFinite(location.longitude) ||
+      location.latitude < -90 ||
+      location.latitude > 90 ||
+      location.longitude < -180 ||
+      location.longitude > 180
+    ) {
+      return false;
+    }
+
+    setMultiple({
+      "location.latitude": location.latitude,
+      "location.longitude": location.longitude,
+      "location.accuracy": location.accuracy || null,
+      "location.source": location.source || "gps",
+      "location.updatedAt": Date.now(),
+      "map.center": [
+        location.latitude,
+        location.longitude
+      ]
+    });
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     11. WEATHER HELPERS
+  ------------------------------------------------------- */
+
+  function updateWeather(data) {
+    if (!data || typeof data !== "object") {
+      return false;
+    }
+
+    setMultiple({
+      "weather.current": data.current || null,
+      "weather.forecast": Array.isArray(data.forecast)
+        ? data.forecast
+        : [],
+      "weather.loading": false,
+      "weather.error": null,
+      "weather.lastUpdated": Date.now()
+    });
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     12. NOTIFICATION HELPERS
+  ------------------------------------------------------- */
+
+  function addNotification(notification) {
+    if (
+      !notification ||
+      typeof notification !== "object"
+    ) {
+      return false;
+    }
+
+    const items = getState("notifications.items");
+
+    const newNotification = {
+      id:
+        notification.id ||
+        "notification-" + Date.now(),
+
+      title: notification.title || "",
+
+      message: notification.message || "",
+
+      type: notification.type || "info",
+
+      read: false,
+
+      createdAt: Date.now()
+    };
+
+    items.unshift(newNotification);
+
+    setState("notifications.items", items);
+
+    setState(
+      "notifications.unreadCount",
+      items.filter(function (item) {
+        return !item.read;
+      }).length
+    );
+
+    return true;
+  }
+
+  function markNotificationRead(id) {
+    const items = getState("notifications.items");
+
+    const notification = items.find(
+      function (item) {
+        return item.id === id;
+      }
+    );
+
+    if (!notification) return false;
+
+    notification.read = true;
+
+    setState("notifications.items", items);
+
+    setState(
+      "notifications.unreadCount",
+      items.filter(function (item) {
+        return !item.read;
+      }).length
+    );
+
+    return true;
+  }
+
+  /* -------------------------------------------------------
+     13. ERROR MANAGEMENT
+  ------------------------------------------------------- */
+
+  function addError(error) {
+    const errors = getState("errors");
+
+    errors.push({
+      message:
+        typeof error === "string"
+          ? error
+          : "An application error occurred.",
+
+      timestamp: Date.now()
+    });
+
+    if (errors.length > 30) {
+      errors.shift();
+    }
+
+    setState("errors", errors);
+  }
+
+  function clearErrors() {
+    setState("errors", []);
+  }
+
+  /* -------------------------------------------------------
+     14. RESET STATE
+  ------------------------------------------------------- */
+
+  function resetState() {
+    const previous = state;
+
+    state = deepClone(initialState);
+
+    state.app.online = navigator.onLine;
+
+    updateVersion++;
+
+    listeners.forEach(function (callbacks, path) {
+      callbacks.forEach(function (callback) {
+        try {
+          callback({
+            path: path,
+            value: null,
+            previousValue: null,
+            version: updateVersion,
+            reset: true
+          });
+        } catch (error) {
+          console.error(
+            "[GramEco State] Reset listener error:",
+            error
+          );
+        }
+      });
+    });
+
+    document.dispatchEvent(
+      new CustomEvent("grameco:state-reset", {
+        detail: {
+          version: updateVersion
+        }
+      })
+    );
+
+    return Boolean(previous);
+  }
+
+  /* -------------------------------------------------------
+     15. INITIALIZATION
+  ------------------------------------------------------- */
+
+  function init() {
+    if (state.app.initialized) return;
+
+    const config = window.GramEcoConfig;
+
+    if (config) {
+      state.app.version = config.PROJECT.version;
+
+      state.user.language =
+        localStorage.getItem(
+          config.LANGUAGE.storageKey
+        ) || config.LANGUAGE.default;
+
+      state.user.theme =
+        localStorage.getItem(
+          config.STORAGE.theme
+        ) || config.APP.defaultTheme;
+
+      state.location.latitude =
+        config.PROJECT.coordinates.latitude;
+
+      state.location.longitude =
+        config.PROJECT.coordinates.longitude;
+
+      state.map.center = [
+        state.location.latitude,
+        state.location.longitude
+      ];
+    }
+
+    state.app.initialized = true;
+
+    console.info(
+      "[GramEco State] State manager initialized."
+    );
+  }
+
+  /* -------------------------------------------------------
+     16. PUBLIC API
+  ------------------------------------------------------- */
+
+  const StateManager = Object.freeze({
+    init: init,
+
+    getState: getState,
+
+    setState: setState,
+
+    setMultiple: setMultiple,
+
+    subscribe: subscribe,
+
+    updateLocation: updateLocation,
+
+    updateWeather: updateWeather,
+
+    addNotification: addNotification,
+
+    markNotificationRead: markNotificationRead,
+
+    addError: addError,
+
+    clearErrors: clearErrors,
+
+    reset: resetState,
+
+    getVersion: function () {
+      return updateVersion;
+    }
+  });
+
+  /* -------------------------------------------------------
+     17. GLOBAL EXPORT
+  ------------------------------------------------------- */
+
+  window.GramEcoState = StateManager;
+
+})(window, document);
