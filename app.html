@@ -7,8 +7,6 @@
 <meta name="theme-color" content="#06111f">
 <title>GramEco AI 3.0</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
 :root {
   --bg:#06111f;
@@ -18,1088 +16,294 @@
   --muted:#9bb0c5;
   --cyan:#42d9f5;
   --green:#4de0a1;
-  --border:rgba(255,255,255,.09);
-  --danger:#ff8d8d;
+  --red:#ff7777;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
+* {box-sizing:border-box}
 body {
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 80% 0%,#103451 0%,transparent 35%),
-    var(--bg);
-  color:var(--text);
+  margin:0;
   font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
-
-button,select { font:inherit; }
-button { cursor:pointer; }
-.hidden { display:none !important; }
-
-.topbar {
-  min-height:65px;
-  padding:12px 5%;
+header {
+  padding:17px 20px;
+  background:var(--panel);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
-  border-bottom:1px solid var(--border);
-  background:rgba(5,15,27,.94);
-  position:sticky;
-  top:0;
-  z-index:1000;
-  backdrop-filter:blur(14px);
-  box-shadow:0 5px 25px rgba(0,0,0,.15);
+  border-bottom:1px solid #20374e;
 }
-
-.brand {
-  font-size:19px;
-  font-weight:800;
-  color:var(--cyan);
-}
-
-.brand small {
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:2px;
-  margin-top:3px;
-}
-
-.top-actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.btn {
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--text);
-  padding:10px 14px;
-  border-radius:10px;
-  font-size:13px;
-  transition:.2s;
-}
-
-.btn:hover {
-  transform:translateY(-2px);
-  border-color:var(--cyan);
-  background:#173b50;
-}
-
-.btn.primary {
-  background:linear-gradient(135deg,#42d9f5,#4de0a1);
-  color:#03121d;
-  font-weight:800;
-  border:none;
-}
-
-.btn.primary:hover {
-  background:linear-gradient(135deg,#70e7fa,#75edb9);
-}
-
-main {
-  width:min(1150px,92%);
-  margin:25px auto 60px;
-}
-
-.screen { display:none; }
-.screen.active { display:block; }
-
-/* PHOTO HERO DESIGN */
-
+h1,h2,h3,p {margin-top:0}
+h1 {font-size:22px;color:var(--cyan)}
+main {max-width:1050px;margin:auto;padding:20px}
+.screen {display:none}
+.screen.active {display:block}
 .hero {
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  padding:40px 30px;
-  min-height:250px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  border-radius:24px;
-  border:1px solid rgba(255,255,255,.13);
-  margin-bottom:22px;
-  background:
-    linear-gradient(90deg,rgba(3,15,22,.94),rgba(3,22,28,.65),rgba(3,20,25,.25)),
-    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85")
-    center/cover no-repeat;
-  box-shadow:0 18px 50px rgba(0,0,0,.25);
+  padding:35px 20px;
+  border-radius:18px;
+  background:linear-gradient(120deg,#0c3345,#10243a);
+  margin-bottom:20px;
 }
-
-#roleScreen .hero {
-  min-height:360px;
-  padding:45px 35px;
-  background:
-    linear-gradient(90deg,rgba(2,15,22,.94),rgba(3,24,27,.66),rgba(3,20,25,.2)),
-    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85")
-    center/cover no-repeat;
-}
-
-#dashboardScreen .hero {
-  min-height:300px;
-  background:
-    linear-gradient(90deg,rgba(2,15,22,.96),rgba(3,25,31,.76),rgba(3,20,25,.3)),
-    url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=85")
-    center/cover no-repeat;
-}
-
-.hero h1 {
-  color:#fff;
-  font-size:clamp(25px,5vw,43px);
-  font-weight:800;
-  line-height:1.2;
-  margin-bottom:12px;
-  max-width:750px;
-  text-shadow:0 3px 15px rgba(0,0,0,.4);
-}
-
-.hero p {
-  color:#e0f1ed;
-  line-height:1.8;
-  max-width:700px;
-  font-size:15px;
-}
-
-.section-heading {
-  font-size:22px;
-  font-weight:800;
-  margin:32px 0 17px;
-  color:#eafcff;
-}
-
-.role-grid,.feature-grid,.stats-grid {
+.grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
 }
-
-.role-card,.feature,.stat-card,.module-panel,.setting-panel {
+.card {
   background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-}
-
-.role-card {
-  position:relative;
-  overflow:hidden;
-  padding:25px 22px;
-  text-align:left;
-  color:var(--text);
-  min-height:165px;
-  background:linear-gradient(145deg,#102d39,#0b1d2b);
-  border:1px solid rgba(77,224,161,.18);
-  transition:.25s;
-}
-
-.role-card::after {
-  content:"";
-  position:absolute;
-  width:100px;
-  height:100px;
-  right:-35px;
-  bottom:-45px;
-  border-radius:50%;
-  background:rgba(77,224,161,.08);
-  pointer-events:none;
-}
-
-.role-card:hover {
-  transform:translateY(-6px);
-  border-color:var(--green);
-  box-shadow:0 12px 30px rgba(0,0,0,.25);
-}
-
-.role-card h3 {
-  font-size:20px;
-  margin-bottom:9px;
-  color:#fff;
-}
-
-.role-card p {
-  color:#a9c5c6;
-  line-height:1.6;
-  font-size:13px;
-}
-
-.feature {
-  position:relative;
-  overflow:hidden;
-  padding:21px;
-  color:var(--text);
-  text-align:left;
-  width:100%;
-  min-height:185px;
-  background:linear-gradient(145deg,#102a3b,#0a1a2a);
-  border:1px solid rgba(255,255,255,.09);
-  transition:.25s;
-}
-
-.feature::before {
-  content:"";
-  position:absolute;
-  width:95px;
-  height:95px;
-  top:-45px;
-  right:-35px;
-  border-radius:50%;
-  background:rgba(66,217,245,.07);
-  pointer-events:none;
-}
-
-.feature:hover {
-  transform:translateY(-6px);
-  background:linear-gradient(145deg,#15394a,#10263a);
-  border-color:rgba(66,217,245,.55);
-  box-shadow:0 12px 28px rgba(0,0,0,.2);
-}
-
-.feature .emoji {
-  width:47px;
-  height:47px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  border:1px solid #20374e;
   border-radius:14px;
-  background:rgba(66,217,245,.1);
-  font-size:25px;
-  margin-bottom:15px;
+  padding:18px;
 }
-
-.feature h3 {
-  font-size:16px;
-  margin-bottom:8px;
-  color:#f1fbff;
+.card h3 {font-size:15px;color:var(--muted)}
+.count {font-size:30px;color:var(--green);font-weight:bold}
+button,select {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.feature p {
-  font-size:12px;
-  line-height:1.6;
-  color:#a9bdcc;
+button {
+  background:var(--cyan);
+  color:#06111f;
 }
-
-.status {
-  display:inline-block;
-  margin-top:12px;
-  font-size:10px;
-  font-weight:700;
-  padding:5px 8px;
-  border-radius:20px;
-  background:rgba(77,224,161,.12);
-  color:var(--green);
-}
-
-.status.pending {
-  background:rgba(255,190,80,.12);
-  color:#ffc66e;
-}
-
-.stat-card {
-  position:relative;
-  overflow:hidden;
-  padding:23px;
-  background:linear-gradient(140deg,#102d3c,#0b1b2a);
-  border:1px solid rgba(66,217,245,.16);
-  border-radius:18px;
-  transition:.25s;
-}
-
-.stat-card:hover {
-  transform:translateY(-4px);
-  border-color:var(--cyan);
-}
-
-.stat-card strong {
-  font-size:32px;
-  display:block;
-  color:var(--green);
-  margin-bottom:6px;
-}
-
-.stat-card span {
-  color:#b1c9d3;
-  font-size:13px;
-}
-
-.module-panel,.setting-panel {
-  padding:22px;
-  margin-top:20px;
-  background:linear-gradient(145deg,#10283a,#0a1929);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:19px;
-  box-shadow:0 12px 35px rgba(0,0,0,.15);
-}
-
-.module-panel h2 {
-  font-size:25px;
-  margin-bottom:12px;
-}
-
-.module-panel p {
-  color:var(--muted);
-  line-height:1.7;
-  margin-bottom:15px;
-}
-
-.module-info {
-  border:1px solid var(--border);
-  background:var(--panel2);
-  padding:15px;
-  border-radius:12px;
-  margin-top:15px;
-  line-height:1.6;
-}
-
-.module-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
-}
-
-label {
-  display:block;
-  margin-bottom:9px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-select {
+.role {
   width:100%;
-  max-width:350px;
-  padding:12px;
+  margin:7px 0;
+  text-align:left;
+}
+.secondary {
+  background:var(--panel2);
   color:var(--text);
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:10px;
+  border:1px solid #29445d;
 }
-
-#map {
-  width:100%;
-  height:350px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  z-index:1;
-  overflow:hidden;
-  box-shadow:0 12px 30px rgba(0,0,0,.2);
-}
-
-.map-controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:12px 0;
-}
-
-.footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-  padding:30px 10px;
-  border-top:1px solid var(--border);
-  margin-top:35px;
-}
-
 .notice {
-  padding:13px;
-  border-radius:10px;
-  background:rgba(255,190,80,.09);
-  border:1px solid rgba(255,190,80,.2);
-  color:#ffd18b;
-  font-size:13px;
-  line-height:1.6;
+  padding:15px;
+  border:1px solid var(--red);
+  background:#351c28;
+  border-radius:12px;
+  overflow-wrap:anywhere;
 }
-
-#gpsOutput {
-  color:var(--green);
-  font-size:13px;
-  margin-top:12px;
-  line-height:1.6;
-}
-
-@media(max-width:600px) {
-  .topbar { padding:11px 4%; }
-  .brand { font-size:16px; }
-
-  .top-actions .btn {
-    padding:8px 10px;
-    font-size:11px;
-  }
-
-  main {
-    width:92%;
-    margin-top:16px;
-  }
-
-  #roleScreen .hero {
-    min-height:300px;
-    padding:27px 20px;
-  }
-
-  #dashboardScreen .hero {
-    min-height:270px;
-    padding:25px 19px;
-  }
-
-  .hero h1 { font-size:29px; }
-  .hero p { font-size:13px; }
-  .role-card { min-height:145px; }
-  .feature { min-height:165px; }
-  #map { height:290px; }
+.hidden {display:none}
+.muted {color:var(--muted)}
+.module {cursor:pointer}
+.module:hover {border-color:var(--cyan)}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    🌍 GramEco AI
-    <small>VERSION 3.0 · RURAL INTELLIGENCE</small>
-  </div>
-
-  <div class="top-actions">
-    <button class="btn" id="homeBtn">⌂ Home</button>
-    <button class="btn" id="settingsBtn">⚙ Settings</button>
+<header>
+  <h1>🌍 GramEco AI 3.0</h1>
+  <div>
+    <select id="languageSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+    </select>
   </div>
 </header>
 
 <main>
 
-<!-- ROLE SELECTION -->
-<section class="screen active" id="roleScreen">
-
+<section id="roleScreen" class="screen active">
   <div class="hero">
-    <h1 data-i18n="welcome">Welcome to GramEco AI</h1>
-    <p data-i18n="roleIntro">
-      Select your role to explore the platform.
+    <h2 data-i18n="welcome">Welcome to GramEco AI</h2>
+    <p data-i18n="subtitle">
+      Water intelligence and agricultural insights for rural communities.
+    </p>
+  </div>
+  <h2 data-i18n="chooseRole">Choose your role</h2>
+  <button class="role" onclick="selectRole('farmer')">🌾 Farmer / किसान</button>
+  <button class="role" onclick="selectRole('student')">🎓 Student / विद्यार्थी</button>
+  <button class="role" onclick="selectRole('visitor')">👤 Visitor / आगंतुक</button>
+</section>
+
+<section id="dashboardScreen" class="screen">
+  <div class="hero">
+    <h2 id="dashboardHeading">Dashboard</h2>
+    <p data-i18n="dashboardSubtitle">
+      Local environmental intelligence for Jobat.
     </p>
   </div>
 
-  <h2 class="section-heading" data-i18n="selectRole">
-    Select Your Role
-  </h2>
+  <h2 data-i18n="communityStats">Community Visits</h2>
 
-  <div class="role-grid">
+  <div class="grid">
+    <div class="card">
+      <h3 data-i18n="farmers">Farmers</h3>
+      <div class="count" id="farmerCount">...</div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="students">Students</h3>
+      <div class="count" id="studentCount">...</div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="visitors">Visitors</h3>
+      <div class="count" id="visitorCount">...</div>
+    </div>
+  </div>
 
-    <button class="role-card" data-role="farmer">
-      <h3>🌾 <span data-i18n="farmer">Farmer</span></h3>
-      <p data-i18n="farmerDesc">
-        Explore agricultural and water intelligence.
-      </p>
+  <div id="statsError" class="notice hidden" style="margin-top:15px;">
+    <strong>Supabase Connection Error</strong>
+    <p id="statsErrorMessage"></p>
+    <button id="retryStatsBtn" style="margin-top:10px;">
+      Retry Connection
     </button>
+  </div>
 
-    <button class="role-card" data-role="student">
-      <h3>🎓 <span data-i18n="student">Student</span></h3>
-      <p data-i18n="studentDesc">
-        Learn about environment, agriculture and technology.
-      </p>
-    </button>
+  <h2 style="margin-top:30px" data-i18n="modules">Intelligence Modules</h2>
 
-    <button class="role-card" data-role="visitor">
-      <h3>🌍 <span data-i18n="visitor">Visitor</span></h3>
-      <p data-i18n="visitorDesc">
-        Explore the GramEco AI platform.
-      </p>
-    </button>
+  <div class="grid">
+    <div class="card module" onclick="openModule('water')">
+      💧 <h3 data-i18n="water">Water Intelligence</h3>
+      <p class="muted">Rainfall and water insights</p>
+    </div>
+    <div class="card module" onclick="openModule('crops')">
+      🌱 <h3 data-i18n="crops">Crop Advisory</h3>
+      <p class="muted">Agricultural guidance</p>
+    </div>
+    <div class="card module" onclick="openModule('map')">
+      🗺️ <h3 data-i18n="map">Geospatial Map</h3>
+      <p class="muted">Explore your region</p>
+    </div>
+  </div>
 
+  <button class="secondary" onclick="goBack()" style="margin-top:20px">
+    Change Role
+  </button>
+</section>
+
+<section id="moduleScreen" class="screen">
+  <button class="secondary" onclick="goDashboard()">← Dashboard</button>
+  <div class="hero" style="margin-top:15px">
+    <h2 id="moduleTitle">Module</h2>
+    <p id="moduleDescription"></p>
   </div>
 </section>
 
-<!-- DASHBOARD -->
-<section class="screen" id="dashboardScreen">
-
-  <div class="hero">
-    <h1 id="dashboardTitle">GramEco AI Dashboard</h1>
-    <p id="dashboardDescription">
-      Water intelligence, agricultural insights and geospatial exploration.
-    </p>
-
-    <div class="module-actions">
-      <button class="btn" id="changeRoleBtn">Change Role</button>
-      <button class="btn primary" id="dashboardGpsBtn">📍 My Location</button>
-    </div>
-    <div id="gpsOutput"></div>
-  </div>
-
-  <h2 class="section-heading" data-i18n="overview">Community Overview</h2>
-
-  <div class="stats-grid">
-    <div class="stat-card">
-      <strong id="farmerCount">—</strong>
-      <span data-i18n="farmerVisits">Farmer Visits</span>
-    </div>
-
-    <div class="stat-card">
-      <strong id="studentCount">—</strong>
-      <span data-i18n="studentVisits">Student Visits</span>
-    </div>
-
-    <div class="stat-card">
-      <strong id="visitorCount">—</strong>
-      <span data-i18n="visitorVisits">Visitor Visits</span>
-    </div>
-  </div>
-
-  <h2 class="section-heading" data-i18n="featureCentre">
-    Feature Centre
-  </h2>
-
-  <div class="feature-grid" id="featureGrid">
-
-    <button class="feature" data-module="water">
-      <span class="emoji">💧</span>
-      <h3 data-i18n="water">Water Intelligence</h3>
-      <p data-i18n="waterDesc">Water resources and water-related insights.</p>
-      <span class="status" data-i18n="coreModule">Core Module</span>
-    </button>
-
-    <button class="feature" data-module="crops">
-      <span class="emoji">🌱</span>
-      <h3 data-i18n="crop">Crop Advisory</h3>
-      <p data-i18n="cropDesc">Crop-related guidance and agricultural planning.</p>
-      <span class="status" data-i18n="coreModule">Core Module</span>
-    </button>
-
-    <button class="feature" data-module="soil">
-      <span class="emoji">🪴</span>
-      <h3 data-i18n="soil">Soil Analysis</h3>
-      <p data-i18n="soilDesc">Soil observations and sample records.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="map">
-      <span class="emoji">🗺️</span>
-      <h3 data-i18n="geo">Geospatial Maps</h3>
-      <p data-i18n="geoDesc">Explore the map and geographic location.</p>
-      <span class="status" data-i18n="available">Map Available</span>
-    </button>
-
-    <button class="feature" data-module="rainfall">
-      <span class="emoji">🌧️</span>
-      <h3 data-i18n="rainfall">Rainfall & Forecast</h3>
-      <p data-i18n="rainfallDesc">Rainfall records and forecast analysis.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="groundwater">
-      <span class="emoji">🚰</span>
-      <h3 data-i18n="groundwater">Groundwater Monitoring</h3>
-      <p data-i18n="groundwaterDesc">Groundwater observations and trends.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="irrigation">
-      <span class="emoji">🚜</span>
-      <h3 data-i18n="irrigation">Irrigation Demand</h3>
-      <p data-i18n="irrigationDesc">Agricultural irrigation planning.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="harvesting">
-      <span class="emoji">🏞️</span>
-      <h3 data-i18n="harvesting">Rainwater Harvesting</h3>
-      <p data-i18n="harvestingDesc">Rainwater collection planning.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="pests">
-      <span class="emoji">🐛</span>
-      <h3 data-i18n="pests">Pest Monitoring</h3>
-      <p data-i18n="pestsDesc">Pest observations and monitoring.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="farm">
-      <span class="emoji">🌾</span>
-      <h3 data-i18n="farm">Farm Advisory</h3>
-      <p data-i18n="farmDesc">Combined farm planning and guidance.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="calendar">
-      <span class="emoji">📅</span>
-      <h3 data-i18n="calendar">Crop Calendar</h3>
-      <p data-i18n="calendarDesc">Seasonal crop planning.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="analytics">
-      <span class="emoji">📊</span>
-      <h3 data-i18n="analytics">Charts & Analysis</h3>
-      <p data-i18n="analyticsDesc">Visual data and analytical insights.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="export">
-      <span class="emoji">📁</span>
-      <h3 data-i18n="export">Data Export</h3>
-      <p data-i18n="exportDesc">Export available application records.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="search">
-      <span class="emoji">🔎</span>
-      <h3 data-i18n="search">Search Centre</h3>
-      <p data-i18n="searchDesc">Search platform information.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-    <button class="feature" data-module="notifications">
-      <span class="emoji">🔔</span>
-      <h3 data-i18n="notifications">Notifications Centre</h3>
-      <p data-i18n="notificationsDesc">View application notifications.</p>
-      <span class="status pending" data-i18n="pending">Setup Pending</span>
-    </button>
-
-  </div>
-
-  <h2 class="section-heading" data-i18n="mapHeading">
-    Geographic Exploration
-  </h2>
-
-  <div class="module-panel">
-    <p data-i18n="mapDescription">
-      Explore the Jobat region on the interactive map.
-    </p>
-
-    <div class="map-controls">
-      <button class="btn primary" id="locateBtn">📍 Locate Me</button>
-      <button class="btn" id="jobatBtn">Jobat</button>
-    </div>
-
-    <div id="map"></div>
-  </div>
-
+<section id="settingsScreen" class="screen">
+  <h2>Settings / सेटिंग्स</h2>
+  <p>Language / भाषा</p>
+  <select id="settingsLanguage">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+  </select>
+  <button onclick="goDashboard()">Dashboard</button>
 </section>
-
-<!-- MODULE SCREEN -->
-<section class="screen" id="moduleScreen">
-
-  <div class="hero">
-    <h1 id="moduleTitle">Module</h1>
-    <p id="moduleSubtitle"></p>
-
-    <div class="module-actions">
-      <button class="btn" id="moduleBackBtn">← Back</button>
-      <button class="btn primary" id="moduleHomeBtn">⌂ Dashboard</button>
-    </div>
-  </div>
-
-  <div class="module-panel">
-    <div id="moduleContent"></div>
-  </div>
-
-</section>
-
-<!-- SETTINGS -->
-<section class="screen" id="settingsScreen">
-
-  <div class="hero">
-    <h1 data-i18n="settingsTitle">Settings</h1>
-    <p data-i18n="settingsDesc">Manage your application preferences.</p>
-  </div>
-
-  <div class="setting-panel">
-    <label for="languageSelect" data-i18n="languageLabel">
-      Application Language
-    </label>
-
-    <select id="languageSelect">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-
-    <div class="module-actions">
-      <button class="btn primary" id="settingsBackBtn">
-        ← Back to Dashboard
-      </button>
-    </div>
-  </div>
-
-</section>
-
-<footer class="footer">
-  🌍 GramEco AI 3.0<br>
-  AI-Powered Water Intelligence & Agricultural Analysis Platform<br>
-  <span>Created & Designed by Manan Sharma</span>
-</footer>
 
 </main>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<footer>GramEco AI 3.0 · Jobat, Madhya Pradesh</footer>
 
 <script>
-/* =========================================
-   GRAMECO AI 3.0 — APPLICATION CONTROLLER
-========================================= */
+"use strict";
 
-const SUPABASE_URL = "https://mxsprpclaygezmdmkogo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Znsk6JurRzBHpNpRwtJhew_wE4LT0y";
+/* KEEP YOUR EXISTING SUPABASE CONNECTION DETAILS HERE.
+   Do not replace these with a new project or a secret key. */
 
-const JOBAT = [22.42,74.57];
+const SUPABASE_URL =
+  "https://mxsprpclaygezmdmkogo.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Znsk6JurRzBHpNpRwtJhew_wE4LT0y";
 
 let currentRole = localStorage.getItem("grameco_role") || "";
-let currentScreen = "roleScreen";
-let previousScreen = "dashboardScreen";
-let currentModule = "";
-let map = null;
-let mapMarker = null;
+let language = localStorage.getItem("grameco_language") || "en";
 
 const translations = {
-
-en: {
-welcome:"Welcome to GramEco AI",
-roleIntro:"Select your role to explore the platform.",
-selectRole:"Select Your Role",
-farmer:"Farmer",
-student:"Student",
-visitor:"Visitor",
-farmerDesc:"Explore agricultural and water intelligence.",
-studentDesc:"Learn about environment, agriculture and technology.",
-visitorDesc:"Explore the GramEco AI platform.",
-overview:"Community Overview",
-farmerVisits:"Farmer Visits",
-studentVisits:"Student Visits",
-visitorVisits:"Visitor Visits",
-featureCentre:"Feature Centre",
-water:"Water Intelligence",
-waterDesc:"Water resources and water-related insights.",
-crop:"Crop Advisory",
-cropDesc:"Crop-related guidance and agricultural planning.",
-soil:"Soil Analysis",
-soilDesc:"Soil observations and sample records.",
-geo:"Geospatial Maps",
-geoDesc:"Explore the map and geographic location.",
-rainfall:"Rainfall & Forecast",
-rainfallDesc:"Rainfall records and forecast analysis.",
-groundwater:"Groundwater Monitoring",
-groundwaterDesc:"Groundwater observations and trends.",
-irrigation:"Irrigation Demand",
-irrigationDesc:"Agricultural irrigation planning.",
-harvesting:"Rainwater Harvesting",
-harvestingDesc:"Rainwater collection planning.",
-pests:"Pest Monitoring",
-pestsDesc:"Pest observations and monitoring.",
-farm:"Farm Advisory",
-farmDesc:"Combined farm planning and guidance.",
-calendar:"Crop Calendar",
-calendarDesc:"Seasonal crop planning.",
-analytics:"Charts & Analysis",
-analyticsDesc:"Visual data and analytical insights.",
-export:"Data Export",
-exportDesc:"Export available application records.",
-search:"Search Centre",
-searchDesc:"Search platform information.",
-notifications:"Notifications Centre",
-notificationsDesc:"View application notifications.",
-coreModule:"Core Module",
-pending:"Setup Pending",
-available:"Map Available",
-mapHeading:"Geographic Exploration",
-mapDescription:"Explore the Jobat region on the interactive map.",
-settingsTitle:"Settings",
-settingsDesc:"Manage your application preferences.",
-languageLabel:"Application Language",
-back:"Back",
-home:"Dashboard",
-changeRole:"Change Role",
-modulePending:"This module is not fully implemented yet.",
-pendingDetail:"The interface is available, but its data processing and live features are still under development. No live results are being generated here.",
-moduleReady:"Basic map functionality is available.",
-gpsUnavailable:"Geolocation is not supported by this browser.",
-gpsDenied:"Location could not be accessed. Check your device permissions.",
-locationFound:"Location acquired.",
-setup:"Development Status",
-planned:"Planned capabilities",
-returnDashboard:"Return to Dashboard",
-waterPlan:"Water resource records, rainfall context and water-use insights.",
-cropPlan:"Crop guidance based on season, soil and available water data.",
-soilPlan:"Soil sample records, soil indicators and field observations.",
-mapPlan:"Interactive geographic map and location tools.",
-rainPlan:"Weather integration and rainfall analysis.",
-groundPlan:"Groundwater records and historical trends. Field measurements are required.",
-irrigationPlan:"Irrigation demand estimates using crop and weather inputs.",
-harvestPlan:"Rainwater harvesting estimates using rainfall and roof or catchment area.",
-pestPlan:"Field observations and pest monitoring records.",
-farmPlan:"Combined agricultural planning and advisory.",
-calendarPlan:"Seasonal crop schedules and agricultural calendar.",
-analyticsPlan:"Charts based on available and verified records.",
-exportPlan:"Export of supported records after data modules are implemented.",
-searchPlan:"Search across available platform modules.",
-notificationPlan:"Application alerts and notification history.",
-noData:"No verified records are available yet."
-},
-
-hi: {
-welcome:"GramEco AI में आपका स्वागत है",
-roleIntro:"प्लेटफॉर्म देखने के लिए अपनी भूमिका चुनें।",
-selectRole:"अपनी भूमिका चुनें",
-farmer:"किसान",
-student:"विद्यार्थी",
-visitor:"आगंतुक",
-farmerDesc:"कृषि और जल संबंधी जानकारी देखें।",
-studentDesc:"पर्यावरण, कृषि और तकनीक के बारे में जानें।",
-visitorDesc:"GramEco AI प्लेटफॉर्म देखें।",
-overview:"कम्युनिटी अवलोकन",
-farmerVisits:"किसानों के विजिट",
-studentVisits:"विद्यार्थियों के विजिट",
-visitorVisits:"आगंतुकों के विजिट",
-featureCentre:"फीचर सेंटर",
-water:"जल इंटेलिजेंस",
-waterDesc:"जल संसाधनों और जल संबंधी जानकारी।",
-crop:"फसल सलाह",
-cropDesc:"फसलों से जुड़ी जानकारी और कृषि योजना।",
-soil:"मिट्टी विश्लेषण",
-soilDesc:"मिट्टी के अवलोकन और सैंपल रिकॉर्ड।",
-geo:"भौगोलिक मैप",
-geoDesc:"मैप और भौगोलिक स्थान देखें।",
-rainfall:"वर्षा और पूर्वानुमान",
-rainfallDesc:"वर्षा रिकॉर्ड और पूर्वानुमान विश्लेषण।",
-groundwater:"भूजल निगरानी",
-groundwaterDesc:"भूजल अवलोकन और रुझान।",
-irrigation:"सिंचाई की मांग",
-irrigationDesc:"कृषि सिंचाई की योजना।",
-harvesting:"वर्षा जल संचयन",
-harvestingDesc:"वर्षा जल संग्रह की योजना।",
-pests:"कीट निगरानी",
-pestsDesc:"कीटों का अवलोकन और निगरानी।",
-farm:"कृषि सलाह",
-farmDesc:"कृषि योजना और मार्गदर्शन।",
-calendar:"फसल कैलेंडर",
-calendarDesc:"मौसम के अनुसार फसल योजना।",
-analytics:"चार्ट और विश्लेषण",
-analyticsDesc:"डेटा का दृश्य और विश्लेषण।",
-export:"डेटा एक्सपोर्ट",
-exportDesc:"उपलब्ध एप्लिकेशन रिकॉर्ड एक्सपोर्ट करें।",
-search:"सर्च सेंटर",
-searchDesc:"प्लेटफॉर्म की जानकारी खोजें।",
-notifications:"नोटिफिकेशन सेंटर",
-notificationsDesc:"एप्लिकेशन नोटिफिकेशन देखें।",
-coreModule:"मुख्य मॉड्यूल",
-pending:"सेटअप बाकी है",
-available:"मैप उपलब्ध",
-mapHeading:"भौगोलिक अन्वेषण",
-mapDescription:"इंटरैक्टिव मैप पर जोबट क्षेत्र देखें।",
-settingsTitle:"सेटिंग्स",
-settingsDesc:"एप्लिकेशन की प्राथमिकताएँ बदलें।",
-languageLabel:"एप्लिकेशन की भाषा",
-back:"वापस",
-home:"डैशबोर्ड",
-changeRole:"भूमिका बदलें",
-modulePending:"यह मॉड्यूल अभी पूरी तरह विकसित नहीं हुआ है।",
-pendingDetail:"इसका इंटरफेस उपलब्ध है, लेकिन डेटा प्रोसेसिंग और लाइव फीचर्स पर अभी काम चल रहा है। यहाँ कोई लाइव परिणाम नहीं बनाए जा रहे हैं।",
-moduleReady:"मैप की बुनियादी सुविधा उपलब्ध है।",
-gpsUnavailable:"इस ब्राउज़र में लोकेशन सुविधा उपलब्ध नहीं है।",
-gpsDenied:"लोकेशन प्राप्त नहीं हो सकी। डिवाइस की परमिशन जाँचें।",
-locationFound:"लोकेशन प्राप्त हो गई।",
-setup:"विकास की स्थिति",
-planned:"प्रस्तावित सुविधाएँ",
-returnDashboard:"डैशबोर्ड पर वापस जाएँ",
-waterPlan:"जल संसाधन रिकॉर्ड, वर्षा और जल उपयोग संबंधी जानकारी।",
-cropPlan:"मौसम, मिट्टी और उपलब्ध जल डेटा के आधार पर फसल मार्गदर्शन।",
-soilPlan:"मिट्टी के सैंपल, मिट्टी के संकेतक और खेत के अवलोकन।",
-mapPlan:"इंटरैक्टिव भौगोलिक मैप और लोकेशन टूल।",
-rainPlan:"मौसम इंटीग्रेशन और वर्षा विश्लेषण।",
-groundPlan:"भूजल रिकॉर्ड और पुराने रुझान। इसके लिए वास्तविक फील्ड माप जरूरी हैं।",
-irrigationPlan:"फसल और मौसम की जानकारी से सिंचाई की अनुमानित मांग।",
-harvestPlan:"वर्षा और छत या जलग्रहण क्षेत्र से वर्षा जल संचयन का अनुमान।",
-pestPlan:"खेत के अवलोकन और कीट निगरानी रिकॉर्ड।",
-farmPlan:"एकीकृत कृषि योजना और सलाह।",
-calendarPlan:"मौसमी फसल कार्यक्रम और कृषि कैलेंडर।",
-analyticsPlan:"उपलब्ध और सत्यापित रिकॉर्ड पर आधारित चार्ट।",
-exportPlan:"डेटा मॉड्यूल विकसित होने के बाद समर्थित रिकॉर्ड का एक्सपोर्ट।",
-searchPlan:"उपलब्ध प्लेटफॉर्म मॉड्यूल में खोज।",
-notificationPlan:"एप्लिकेशन अलर्ट और नोटिफिकेशन इतिहास।",
-noData:"अभी कोई सत्यापित रिकॉर्ड उपलब्ध नहीं है।"
-}
-
+  en: {
+    welcome:"Welcome to GramEco AI",
+    subtitle:"Water intelligence and agricultural insights for rural communities.",
+    chooseRole:"Choose your role",
+    dashboardSubtitle:"Local environmental intelligence for Jobat.",
+    communityStats:"Community Visits",
+    farmers:"Farmers",
+    students:"Students",
+    visitors:"Visitors",
+    modules:"Intelligence Modules",
+    water:"Water Intelligence",
+    crops:"Crop Advisory",
+    map:"Geospatial Map",
+    dashboard:"Dashboard"
+  },
+  hi: {
+    welcome:"GramEco AI में आपका स्वागत है",
+    subtitle:"ग्रामीण समुदायों के लिए जल और कृषि जानकारी।",
+    chooseRole:"अपनी भूमिका चुनें",
+    dashboardSubtitle:"जॉबट के लिए स्थानीय पर्यावरण जानकारी।",
+    communityStats:"समुदाय के विज़िट",
+    farmers:"किसान",
+    students:"विद्यार्थी",
+    visitors:"आगंतुक",
+    modules:"इंटेलिजेंस मॉड्यूल",
+    water:"जल जानकारी",
+    crops:"फसल सलाह",
+    map:"भौगोलिक मानचित्र",
+    dashboard:"डैशबोर्ड"
+  }
 };
-
-const modules = {
-water:["water","waterDesc","waterPlan",false],
-crops:["crop","cropDesc","cropPlan",false],
-soil:["soil","soilDesc","soilPlan",false],
-map:["geo","geoDesc","mapPlan",true],
-rainfall:["rainfall","rainfallDesc","rainPlan",false],
-groundwater:["groundwater","groundwaterDesc","groundPlan",false],
-irrigation:["irrigation","irrigationDesc","irrigationPlan",false],
-harvesting:["harvesting","harvestingDesc","harvestPlan",false],
-pests:["pests","pestsDesc","pestPlan",false],
-farm:["farm","farmDesc","farmPlan",false],
-calendar:["calendar","calendarDesc","calendarPlan",false],
-analytics:["analytics","analyticsDesc","analyticsPlan",false],
-export:["export","exportDesc","exportPlan",false],
-search:["search","searchDesc","searchPlan",false],
-notifications:["notifications","notificationsDesc","notificationPlan",false]
-};
-
-function language() {
-  return localStorage.getItem("grameco_language") || "en";
-}
 
 function tr(key) {
-  return translations[language()][key] || key;
+  return translations[language][key] || key;
 }
 
 function applyLanguage() {
-  const lang = language();
-
-  document.documentElement.lang = lang;
-
+  document.documentElement.lang = language;
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if (translations[lang][key]) {
-      el.textContent = translations[lang][key];
-    }
+    el.textContent = tr(el.dataset.i18n);
   });
 
-  document.getElementById("languageSelect").value = lang;
+  document.getElementById("languageSelect").value = language;
+  document.getElementById("settingsLanguage").value = language;
 
   updateDashboardHeading();
-
-  if (currentModule) {
-    openModule(currentModule,false);
-  }
 }
 
-function updateDashboardHeading() {
-  const roleNames = {
-    farmer:tr("farmer"),
-    student:tr("student"),
-    visitor:tr("visitor")
-  };
-
-  document.getElementById("dashboardTitle").textContent =
-    "🌍 GramEco AI — " + (roleNames[currentRole] || "Dashboard");
-
-  document.getElementById("dashboardDescription").textContent =
-    language() === "hi"
-    ? "जल इंटेलिजेंस, कृषि जानकारी और भौगोलिक अन्वेषण प्लेटफॉर्म।"
-    : "Water intelligence, agricultural insights and geospatial exploration.";
+function changeLanguage(value) {
+  language = value;
+  localStorage.setItem("grameco_language", language);
+  applyLanguage();
 }
+
+document.getElementById("languageSelect")
+  .addEventListener("change", e => changeLanguage(e.target.value));
+
+document.getElementById("settingsLanguage")
+  .addEventListener("change", e => changeLanguage(e.target.value));
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
-
-  const target = document.getElementById(id);
-
-  if (!target) return;
-
-  target.classList.add("active");
-  currentScreen = id;
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
-  if (id === "dashboardScreen") {
-    setTimeout(initializeMap,150);
-  }
+  document.getElementById(id).classList.add("active");
 }
 
-function goDashboard() {
-  currentModule = "";
-  showScreen("dashboardScreen");
+function updateDashboardHeading() {
+  document.getElementById("dashboardHeading").textContent =
+    tr("dashboard") + (currentRole ? " · " + currentRole : "");
 }
 
-function selectRole(role) {
-  currentRole = role;
-  localStorage.setItem("grameco_role",role);
+function showStatsError(message) {
+  const box = document.getElementById("statsError");
+  const text = document.getElementById("statsErrorMessage");
 
-  showScreen("dashboardScreen");
-  updateDashboardHeading();
-  recordVisit(role);
-  loadStats();
+  box.classList.remove("hidden");
+  text.textContent = message;
+  console.error("[GramEco Supabase]", message);
 }
 
-function openModule(name,updateScreen = true) {
-  const data = modules[name];
-
-  if (!data) return;
-
-  currentModule = name;
-
-  const [titleKey,descKey,planKey,isReady] = data;
-
-  document.getElementById("moduleTitle").textContent =
-    tr(titleKey);
-
-  document.getElementById("moduleSubtitle").textContent =
-    tr(descKey);
-
-  const content = document.getElementById("moduleContent");
-
-  if (isReady) {
-    content.innerHTML = `
-      <div class="notice">${escapeHTML(tr("moduleReady"))}</div>
-      <div class="module-info">
-        <strong>${escapeHTML(tr("setup"))}</strong>
-        <p>${escapeHTML(tr("mapPlan"))}</p>
-      </div>
-      <div class="module-actions">
-        <button class="btn primary" id="openMapFromModule">
-          ${language()==="hi"?"मैप देखें":"Open Map"}
-        </button>
-      </div>
-    `;
-
-    document.getElementById("openMapFromModule")
-      .addEventListener("click",() => {
-        goDashboard();
-        setTimeout(() => {
-          document.getElementById("map").scrollIntoView({
-            behavior:"smooth"
-          });
-        },200);
-      });
-
-  } else {
-    content.innerHTML = `
-      <div class="notice">
-        ${escapeHTML(tr("modulePending"))}
-      </div>
-
-      <div class="module-info">
-        <strong>${escapeHTML(tr("setup"))}</strong>
-        <p>${escapeHTML(tr("pendingDetail"))}</p>
-      </div>
-
-      <div class="module-info">
-        <strong>${escapeHTML(tr("planned"))}</strong>
-        <p>${escapeHTML(tr(planKey))}</p>
-      </div>
-    `;
-  }
-
-  if (updateScreen) {
-    previousScreen = "dashboardScreen";
-    showScreen("moduleScreen");
-  }
+function clearStatsError() {
+  document.getElementById("statsError").classList.add("hidden");
+  document.getElementById("statsErrorMessage").textContent = "";
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-/* =========================================
-   SUPABASE COMMUNITY VISITS
-========================================= */
-
-async function supabaseRPC(functionName,body) {
+async function supabaseRPC(functionName, body) {
   const response = await fetch(
     SUPABASE_URL + "/rest/v1/rpc/" + functionName,
     {
@@ -1107,212 +311,179 @@ async function supabaseRPC(functionName,body) {
       headers:{
         "Content-Type":"application/json",
         "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer " + SUPABASE_KEY
+        "Authorization":"Bearer " + SUPABASE_KEY,
+        "Accept":"application/json"
       },
       body:JSON.stringify(body)
     }
   );
 
+  const rawText = await response.text();
+  let result = null;
+
+  if (rawText.trim()) {
+    try {
+      result = JSON.parse(rawText);
+    } catch {
+      result = rawText;
+    }
+  }
+
   if (!response.ok) {
-    throw new Error("Community statistics request failed");
+    const details =
+      typeof result === "object" && result !== null
+        ? [
+            result.message,
+            result.details,
+            result.hint,
+            result.code
+          ].filter(Boolean).join(" | ")
+        : String(result || "No response details");
+
+    throw new Error(
+      "HTTP " + response.status + " " +
+      response.statusText + ": " + details
+    );
   }
 
-  return response.json();
-}
-
-async function recordVisit(role) {
-  const key = "grameco_visit_" + role;
-
-  if (sessionStorage.getItem(key)) return;
-
-  try {
-    await supabaseRPC("record_role_visit",{p_role:role});
-    sessionStorage.setItem(key,"1");
-    loadStats();
-  } catch(error) {
-    console.warn("Visit count unavailable:",error.message);
-  }
+  return result;
 }
 
 async function loadStats() {
-  try {
-    const data = await supabaseRPC("get_role_visit_stats",{});
+  const ids = ["farmerCount","studentCount","visitorCount"];
 
-    if (!Array.isArray(data)) return;
+  ids.forEach(id => {
+    document.getElementById(id).textContent = "...";
+  });
+
+  clearStatsError();
+
+  try {
+    const data = await supabaseRPC("get_role_visit_stats", {});
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected API response: " + JSON.stringify(data));
+    }
+
+    const counts = {
+      farmer:0,
+      student:0,
+      visitor:0
+    };
 
     data.forEach(item => {
-      const element = document.getElementById(
-        item.role + "Count"
-      );
+      if (item && Object.prototype.hasOwnProperty.call(counts,item.role)) {
+        const value = Number(item.visit_count);
 
-      if (element) {
-        element.textContent =
-          Number(item.visit_count).toLocaleString();
+        if (!Number.isFinite(value)) {
+          throw new Error("Invalid visit_count for " + item.role);
+        }
+
+        counts[item.role] = value;
       }
     });
 
+    document.getElementById("farmerCount").textContent =
+      counts.farmer.toLocaleString();
+
+    document.getElementById("studentCount").textContent =
+      counts.student.toLocaleString();
+
+    document.getElementById("visitorCount").textContent =
+      counts.visitor.toLocaleString();
+
   } catch(error) {
-    console.warn("Community statistics unavailable:",error.message);
+    ids.forEach(id => {
+      document.getElementById(id).textContent = "—";
+    });
+    showStatsError(error.message);
   }
 }
 
-/* =========================================
-   GPS
-========================================= */
+async function recordVisit(role) {
+  const validRoles = ["farmer","student","visitor"];
 
-function locateUser() {
-  const output = document.getElementById("gpsOutput");
-
-  if (!navigator.geolocation) {
-    output.textContent = tr("gpsUnavailable");
+  if (!validRoles.includes(role)) {
+    showStatsError("Invalid role: " + role);
     return;
   }
 
-  output.textContent =
-    language()==="hi" ? "लोकेशन प्राप्त की जा रही है..." : "Getting location...";
+  const key = "grameco_visit_" + role;
 
-  navigator.geolocation.getCurrentPosition(
-    position => {
-      const lat = position.coords.latitude;
-      const lng = position.coords.longitude;
+  if (sessionStorage.getItem(key)) {
+    return;
+  }
 
-      output.textContent =
-        tr("locationFound") + " " +
-        lat.toFixed(5) + ", " + lng.toFixed(5);
+  try {
+    await supabaseRPC("record_role_visit", {
+      p_role:role
+    });
 
-      initializeMap();
+    sessionStorage.setItem(key,"1");
+    await loadStats();
 
-      if (map) {
-        map.setView([lat,lng],14);
-
-        if (mapMarker) {
-          map.removeLayer(mapMarker);
-        }
-
-        mapMarker = L.marker([lat,lng])
-          .addTo(map)
-          .bindPopup(
-            language()==="hi" ? "आपकी लोकेशन" : "Your Location"
-          )
-          .openPopup();
-      }
-    },
-
-    () => {
-      output.textContent = tr("gpsDenied");
-    },
-
-    {
-      enableHighAccuracy:true,
-      timeout:12000,
-      maximumAge:30000
-    }
-  );
-}
-
-/* =========================================
-   MAP
-========================================= */
-
-function initializeMap() {
-  const mapElement = document.getElementById("map");
-
-  if (!mapElement || !window.L) return;
-
-  if (!map) {
-    map = L.map("map").setView(JOBAT,12);
-
-    L.tileLayer(
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom:19,
-        attribution:"© OpenStreetMap contributors"
-      }
-    ).addTo(map);
-
-    L.marker(JOBAT)
-      .addTo(map)
-      .bindPopup("Jobat, Madhya Pradesh");
-
-  } else {
-    map.invalidateSize();
+  } catch(error) {
+    showStatsError("Visit recording failed: " + error.message);
   }
 }
 
-/* =========================================
-   EVENT LISTENERS
-========================================= */
+async function selectRole(role) {
+  currentRole = role;
+  localStorage.setItem("grameco_role",role);
 
-document.querySelectorAll("[data-role]").forEach(button => {
-  button.addEventListener("click",() => {
-    selectRole(button.dataset.role);
-  });
-});
+  showScreen("dashboardScreen");
+  updateDashboardHeading();
 
-document.querySelectorAll("[data-module]").forEach(button => {
-  button.addEventListener("click",() => {
-    openModule(button.dataset.module);
-  });
-});
+  await loadStats();
+  await recordVisit(role);
+}
 
-document.getElementById("homeBtn").addEventListener("click",() => {
-  if (currentRole) {
-    goDashboard();
-  } else {
-    showScreen("roleScreen");
-  }
-});
-
-document.getElementById("settingsBtn").addEventListener("click",() => {
-  if (currentScreen !== "settingsScreen") {
-    previousScreen = currentScreen;
-  }
-
-  showScreen("settingsScreen");
-});
-
-document.getElementById("settingsBackBtn").addEventListener("click",() => {
-  if (currentRole) {
-    goDashboard();
-  } else {
-    showScreen("roleScreen");
-  }
-});
-
-document.getElementById("changeRoleBtn").addEventListener("click",() => {
-  currentRole = "";
-  localStorage.removeItem("grameco_role");
+function goBack() {
   showScreen("roleScreen");
-});
+}
 
-document.getElementById("moduleBackBtn").addEventListener("click",() => {
-  goDashboard();
-});
+function goDashboard() {
+  showScreen("dashboardScreen");
+  updateDashboardHeading();
+  loadStats();
+}
 
-document.getElementById("moduleHomeBtn").addEventListener("click",() => {
-  goDashboard();
-});
+function openModule(module) {
+  const modules = {
+    water:{
+      en:"Water Intelligence",
+      hi:"जल जानकारी",
+      descEn:"Water intelligence module. Live data integrations should be configured before displaying real measurements.",
+      descHi:"जल जानकारी मॉड्यूल। वास्तविक माप दिखाने से पहले लाइव डेटा कनेक्शन कॉन्फ़िगर करना जरूरी है।"
+    },
+    crops:{
+      en:"Crop Advisory",
+      hi:"फसल सलाह",
+      descEn:"Agricultural advisory module. Recommendations require reliable local soil and weather data.",
+      descHi:"कृषि सलाह मॉड्यूल। सलाह के लिए भरोसेमंद स्थानीय मिट्टी और मौसम डेटा जरूरी है।"
+    },
+    map:{
+      en:"Geospatial Map",
+      hi:"भौगोलिक मानचित्र",
+      descEn:"Jobat prototype location: 22.42° N, 74.57° E.",
+      descHi:"जॉबट प्रोटोटाइप स्थान: 22.42° उत्तर, 74.57° पूर्व।"
+    }
+  };
 
-document.getElementById("languageSelect").addEventListener("change",event => {
-  localStorage.setItem("grameco_language",event.target.value);
-  applyLanguage();
-});
+  const item = modules[module];
+  if (!item) return;
 
-document.getElementById("locateBtn").addEventListener("click",locateUser);
+  document.getElementById("moduleTitle").textContent =
+    language === "hi" ? item.hi : item.en;
 
-document.getElementById("dashboardGpsBtn").addEventListener("click",locateUser);
+  document.getElementById("moduleDescription").textContent =
+    language === "hi" ? item.descHi : item.descEn;
 
-document.getElementById("jobatBtn").addEventListener("click",() => {
-  initializeMap();
+  showScreen("moduleScreen");
+}
 
-  if (map) {
-    map.setView(JOBAT,13);
-  }
-});
-
-/* =========================================
-   STARTUP
-========================================= */
+document.getElementById("retryStatsBtn")
+  .addEventListener("click",loadStats);
 
 applyLanguage();
 
@@ -1320,10 +491,7 @@ if (currentRole) {
   showScreen("dashboardScreen");
   updateDashboardHeading();
   loadStats();
-} else {
-  showScreen("roleScreen");
 }
-
 </script>
 
 </body>
