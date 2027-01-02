@@ -1,0 +1,501 @@
+
+/* =========================================================
+   GRAMECO AI 3.0
+   FILE 08 / 50 — intro.css
+   Cinematic Earth Introduction Styles
+   ========================================================= */
+
+:root {
+  --intro-bg: #020914;
+  --intro-text: #f4faff;
+  --intro-muted: #a9bfd1;
+  --intro-accent: #49e4d0;
+  --intro-blue: #55bfff;
+}
+
+/* Main intro */
+
+.intro-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(20, 74, 112, 0.28),
+      transparent 55%
+    ),
+    var(--intro-bg);
+
+  color: var(--intro-text);
+}
+
+/* Background effects */
+
+.intro-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(40, 114, 180, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(42, 214, 197, 0.08),
+      transparent 30%
+    );
+}
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #ffffff 70%, transparent),
+    radial-gradient(1px 1px at 25% 75%, #8edbff 70%, transparent),
+    radial-gradient(2px 2px at 45% 15%, #ffffff 70%, transparent),
+    radial-gradient(1px 1px at 70% 30%, #ffffff 70%, transparent),
+    radial-gradient(1px 1px at 90% 65%, #9eeaff 70%, transparent),
+    radial-gradient(2px 2px at 60% 85%, #ffffff 70%, transparent);
+
+  background-size: 350px 350px;
+  opacity: 0.65;
+  animation: intro-stars-drift 55s linear infinite;
+}
+
+@keyframes intro-stars-drift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-80px);
+  }
+}
+
+/* Three.js Earth container */
+
+.intro-earth-container {
+  position: relative;
+  width: min(76vw, 520px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-earth-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Earth glow */
+
+.intro-earth-glow {
+  position: absolute;
+  inset: 12%;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(35, 153, 220, 0.14),
+    rgba(35, 153, 220, 0.04) 55%,
+    transparent 72%
+  );
+
+  filter: blur(22px);
+  pointer-events: none;
+  animation: intro-earth-pulse 5s ease-in-out infinite;
+}
+
+@keyframes intro-earth-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Intro content */
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 760px);
+  margin: -8px auto 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.intro-eyebrow {
+  margin-bottom: 12px;
+
+  color: var(--intro-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.intro-title {
+  margin: 0;
+
+  color: var(--intro-text);
+  font-size: clamp(2.3rem, 7vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+
+  text-shadow: 0 0 35px rgba(73, 228, 208, 0.15);
+}
+
+.intro-title span {
+  color: var(--intro-accent);
+}
+
+.intro-subtitle {
+  max-width: 580px;
+  margin: 14px auto 0;
+
+  color: var(--intro-muted);
+  font-size: clamp(0.88rem, 2.2vw, 1.05rem);
+  line-height: 1.7;
+}
+
+/* Editor label */
+
+.intro-editor-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 22px;
+  padding: 8px 15px;
+
+  border: 1px solid rgba(73, 228, 208, 0.28);
+  border-radius: 999px;
+
+  background: rgba(73, 228, 208, 0.07);
+  color: var(--intro-accent);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.intro-editor-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--intro-accent);
+  box-shadow: 0 0 10px var(--intro-accent);
+}
+
+/* Language selection */
+
+.intro-language-section {
+  width: min(100%, 480px);
+  margin-top: 30px;
+}
+
+.intro-language-heading {
+  margin-bottom: 14px;
+
+  color: var(--intro-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.intro-language-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Language buttons */
+
+.intro-language-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 56px;
+  padding: 12px 16px;
+
+  border: 1px solid rgba(73, 228, 208, 0.32);
+  border-radius: 14px;
+
+  background: rgba(12, 39, 57, 0.78);
+  color: var(--intro-text);
+
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.intro-language-button:hover {
+  transform: translateY(-3px);
+
+  background: rgba(25, 73, 91, 0.9);
+  border-color: var(--intro-accent);
+
+  box-shadow: 0 8px 28px rgba(73, 228, 208, 0.12);
+}
+
+.intro-language-button:active {
+  transform: translateY(-1px);
+}
+
+.intro-language-button:focus-visible {
+  outline: 3px solid var(--intro-accent);
+  outline-offset: 4px;
+}
+
+.intro-language-button.primary {
+  background: linear-gradient(
+    135deg,
+    #167e80,
+    #159b91
+  );
+
+  border-color: rgba(73, 228, 208, 0.65);
+  color: #ffffff;
+}
+
+.intro-language-button.primary:hover {
+  background: linear-gradient(
+    135deg,
+    #199b99,
+    #20b7a8
+  );
+}
+
+.intro-language-button .language-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Footer */
+
+.intro-footer {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 34px;
+
+  color: rgba(169, 191, 209, 0.65);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* Loading indicator */
+
+.intro-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 18px;
+
+  color: var(--intro-muted);
+  font-size: 0.8rem;
+}
+
+.intro-loading-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--intro-accent);
+
+  animation: intro-loading-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes intro-loading-pulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Intro entrance animations */
+
+.intro-fade-in {
+  animation: intro-fade-in 900ms ease both;
+}
+
+.intro-slide-up {
+  animation: intro-slide-up 850ms ease both;
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .intro-page {
+    padding: 22px 16px;
+  }
+
+  .intro-earth-container {
+    width: min(85vw, 420px);
+  }
+
+  .intro-content {
+    margin-top: -4px;
+  }
+
+  .intro-language-section {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-page {
+    justify-content: center;
+    padding: 18px 14px;
+  }
+
+  .intro-earth-container {
+    width: min(88vw, 340px);
+  }
+
+  .intro-title {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  .intro-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .intro-language-options {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .intro-language-button {
+    min-height: 50px;
+  }
+
+  .intro-editor-label {
+    margin-top: 17px;
+  }
+
+  .intro-footer {
+    margin-top: 24px;
+  }
+}
+
+/* Short screens */
+
+@media (max-height: 700px) {
+  .intro-page {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .intro-earth-container {
+    width: min(55vh, 300px);
+  }
+
+  .intro-language-section {
+    margin-top: 18px;
+  }
+
+  .intro-footer {
+    margin-top: 18px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-stars,
+  .intro-earth-glow,
+  .intro-loading-dot,
+  .intro-fade-in,
+  .intro-slide-up {
+    animation: none !important;
+  }
+
+  .intro-language-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   END OF FILE 08
+   ========================================================= */
